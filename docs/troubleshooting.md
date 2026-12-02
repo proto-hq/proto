@@ -16,6 +16,32 @@ If `proto` prints moonrepo toolchain-manager help, another binary named `proto` 
 - **`unknown_prototype` / `unknown_state` / `unknown_node` / `unreachable` / `dead_end`**: check `proto list --json` for valid slugs and states, add missing edges, or mark terminal nodes with `end: true`.
 - **`specs_unavailable` / `canvas_missing` / `uncovered_state`**: these are non-failing warnings. `specs_unavailable` occurs when a `specs` function returns `null` (for example when an ignored folder is absent in CI); leave it rather than returning `{}`.
 
+## Screen catalog warnings
+
+- **`route_not_listed`** occurs when a component prototype declares a route absent from `routes`.
+  Add the exact page path to `routes` in `proto.config.ts` or correct `meta.route`.
+  Omit `meta.route` for fallback states with no page route.
+- **`changed_since_approval`** occurs when source files differ from the approval fingerprint.
+  See the files in `proto list --json` or the screen's History tab. To accept the change, reopen
+  the review, then approve again in the gallery or with the CLI.
+
+These warnings do not affect the exit code.
+
+## Unknown stage or changes
+
+If `stage` is `unknown`, use `proto review status <key>` to diagnose the review file. Proto
+could not read or parse the file, or the embedded key differs from the file name.
+
+If `changes.status` is `unknown`, Proto keeps the approval. The JSON output and local History
+tab show the reason. Proto reports the first applicable reason in this order.
+
+- **`incomplete`** means Proto cannot resolve an import or a file lies outside the workspace.
+  Declare aliases in TypeScript `compilerOptions.paths`. Keep source files inside the workspace.
+  Give workspace packages matching `exports` entries.
+- **`unreadable`** means Proto cannot read a source file. Check its permissions.
+- **`no_fingerprint`** means the current approval has no usable fingerprint. Reopen the review,
+  then approve again.
+
 ## Render origin and Vite plugins
 
 `proto dev`, `proto check`, `proto build`, `proto screenshot`, and `proto evidence` compile prototypes using your app's `vite.config.*` in `proto-render` mode.

@@ -47,6 +47,27 @@ moonrepo's toolchain manager.
   without providers or CSS. Create the canvas.
 - **`uncovered_state`**: a flow touches the spec, but no flow reaches this state. Add a node or
   ignore it.
+- **`route_not_listed`**: a component prototype declares a `meta.route` absent from `routes`.
+  Add the exact page path to `routes` or correct `meta.route`. Omit `meta.route` for fallback
+  states with no page route.
+- **`changed_since_approval`**: source files differ from the approval fingerprint. Read the
+  changed files in `proto list --json` or the screen's History tab. Ask the person to review the
+  new code, reopen the review, then approve again. Proto keeps the current approval until reopen.
+
+## Unknown stage or changes
+
+If `stage` is `unknown`, use `proto review status <key>` to diagnose the review file. Proto
+could not read or parse the file, or the embedded key differs from the file name.
+
+If `changes.status` is `unknown`, Proto keeps the approval. The JSON output and local History
+tab show the reason. Proto reports the first applicable reason in this order.
+
+- **`incomplete`**: Proto cannot resolve an import or a file lies outside the workspace root.
+  Declare aliases in TypeScript `compilerOptions.paths`. Keep source files inside the workspace.
+  Give workspace packages matching `exports` entries. See [Setup](setup.md#source-files-for-approval).
+- **`unreadable`**: Proto cannot read a source file. Check its permissions.
+- **`no_fingerprint`**: The current approval has no usable fingerprint. Ask the person to
+  reopen the review, then approve again.
 
 ## Scaffolding and paths
 

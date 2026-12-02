@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## v0.3.2
+
+### Screen catalog
+
+- Screens now shows an app map by module and route, with links to states and flows. Drafts move
+  to the Drafts area.
+- The local gallery shows review stages and can filter Screens by stage. Proto compares source
+  files with the fingerprint it records at approval. Changed files trigger a warning in `proto check`.
+- Review events move from Comments to the History tab. The tab shows dates, commits and changes
+  since approval when that data is available.
+- Set `routes` in `proto.config.ts` to list routes without screens. `proto list --json` includes
+  page groups, route gaps and prototype stages, approvals and changes.
+
 ## v0.3.1
 
 ### Performance

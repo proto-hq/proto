@@ -58,16 +58,20 @@ including those with Free CLI equivalents.
 
 Read and check:
 
-| Command                                                               | Result                                               |
-| --------------------------------------------------------------------- | ---------------------------------------------------- |
-| `proto list [--spec <id>] [--kind draft\|component]`                  | `{ prototypes, flows }`                              |
-| `proto check`                                                         | `{ problems, warnings, error? }`; exit 1 on problems |
-| `proto url <slug> [--state] [--theme light\|dark] [--role] [--width]` | `{ url }` of the gallery screen                      |
-| `proto url <slug> --state <id> --bare`                                | `{ url }` of the render origin document (`chrome=0`) |
-| `proto flow list`                                                     | `{ flows }`, with nodes and edges                    |
-| `proto flow show <id>`                                                | `{ id, title, steps, edges, problems, warnings }`    |
-| `proto flow coverage`                                                 | `{ uncovered: [{ proto, state }] }`                  |
+| Command                                                                | Result                                               |
+| ---------------------------------------------------------------------- | ---------------------------------------------------- |
+| `proto list [--spec <id>] [--kind draft\|component] [--stage <stage>]` | `{ prototypes, flows, pages, uncoveredRoutes }`      |
+| `proto check`                                                          | `{ problems, warnings, error? }`; exit 1 on problems |
+| `proto url <slug> [--state] [--theme light\|dark] [--role] [--width]`  | `{ url }` of the gallery screen                      |
+| `proto url <slug> --state <id> --bare`                                 | `{ url }` of the render origin document (`chrome=0`) |
+| `proto flow list`                                                      | `{ flows }`, with nodes and edges                    |
+| `proto flow show <id>`                                                 | `{ id, title, steps, edges, problems, warnings }`    |
+| `proto flow coverage`                                                  | `{ uncovered: [{ proto, state }] }`                  |
 
+- `--stage` accepts `exploring`, `in_review`, `approved` or `changed`. It filters prototype
+  rows only. An invalid value returns `invalid_input` and exits 2.
+- Human `list` output shows a stage column. With `routes` set, it lists any routes without
+  screens after the rows. The gaps use all screens, regardless of filters.
 - `--width` only affects the gallery URL. The bare render document takes the window's width, so
   use the gallery URL or `screenshot --width` to see a specific width. With `--remote`, `url`
   ignores `--bare`.
@@ -122,11 +126,16 @@ Run by people, never by agents (none of these is an MCP tool):
 
 | Command                                       | What                                                |
 | --------------------------------------------- | --------------------------------------------------- |
-| `proto review approve <key> [--confirm-open]` | Approve; open comments require `--confirm-open`     |
+| `proto review approve <key> [--confirm-open]` | Approve. Open comments require `--confirm-open`     |
 | `proto review reopen <key>`                   | Put an approved review back in review               |
 | `proto review unlock <key> --force`           | Operator recovery of a lock left by another machine |
 | `proto login` / `proto logout`                | Sign in to Proto Cloud or remove the CLI session    |
 | `proto migrate --from <dir> [--dry-run]`      | Rewrite v1/v2 review files to v3                    |
+
+Local prototype approval records a fingerprint when Proto can resolve and read all source files.
+To accept changed code, a person reopens the review, then approves again. Approving an already
+approved key returns the current review without replacing the fingerprint. Review command output
+excludes the fingerprint.
 
 Proto Cloud requests, including device login, report the CLI version in `X-Proto-Client`,
 its platform and architecture in `X-Proto-Platform`, and its kind in `X-Proto-Device-Kind`.
@@ -186,6 +195,19 @@ address stays with the project; never derive it from Proto's port.
 
 ## JSON shapes worth knowing
 
+- `list` adds these fields to each prototype:
+  - `stage`: `exploring`, `in_review`, `approved`, `changed` or `unknown`. `unknown` indicates an
+    unreadable or invalid review file, or a review key that differs from the file name.
+  - `approval`: `{ at, commit, by }` while the review is approved, including for drafts. Each
+    field can be `null`. Without a current approval, `approval` is `null`.
+  - `changes`: `null` without a current approval. Otherwise, it has `status` set to `none`,
+    `changed` or `unknown`. `changed` adds a sorted `files` array of paths relative to the app.
+    `unknown` adds `reason` (`incomplete`, `unreadable` or `no_fingerprint`).
+- `list.pages`: `{ spec, route, prototypes, states, flows }[]` for the returned component rows.
+  `spec` and `route` can be `null`. Pages follow module order, then route, with `null` routes last.
+  `prototypes` and `flows` are sorted id arrays. `states` is a count.
+- `list.uncoveredRoutes`: configured routes that no component prototype declares, in config order.
+  Proto uses all screens for this field, regardless of filters. Without `routes`, the field is `null`.
 - `check` problems: `{ code, file, message, slug?, line?, column?, flow?, node?, chain? }`. Codes:
   `duplicate_slug`, `reserved_slug`, `invalid_slug`, `invalid_meta`, `duplicate_state`,
   `markup`, `unknown_spec`, `unknown_role`, `network_import`, and the flow
@@ -193,7 +215,11 @@ address stays with the project; never derive it from Proto's port.
   `unknown_prototype`, `unknown_state`, `duplicate_node`, `invalid_node`, `unknown_node`,
   `duplicate_edge`, `unreachable`, `dead_end`. A compile failure that is not a guard violation
   comes back as `error` (a string), also with exit 1.
-- `check` warnings never fail: `uncovered_state`, `canvas_missing`, `specs_unavailable`.
+- `check` warnings never change the exit code. Codes include `uncovered_state`, `canvas_missing`,
+  `specs_unavailable`, `route_not_listed` and `changed_since_approval`.
+  - `route_not_listed` reports a component prototype route missing from the configured inventory.
+  - `changed_since_approval` reports a prototype with `changes.status` of `changed`, including a
+    draft. An unknown change state gives no warning. See [Troubleshooting](troubleshooting.md).
 - A comment: `{ id, slug, status, createdAt, updatedAt, resolvedAt, context, target, thread }`.
   - `context`: `{ commit, state, theme, role, viewport: { width, height } }`.
   - `target` for an element or region: `{ kind: "element" | "region", selector, testId, tag,
@@ -226,8 +252,9 @@ See `troubleshooting.md` and the generated `errors.md` for exact recovery and me
 | 3    | missing optional dependency | `playwright_missing`; the MCP SDK for `proto mcp`                                                                                                                                                                                                                                            |
 | 4    | remote or auth              | `not_logged_in`, `auth_required`, `invalid_credential`, `service_unavailable`, `scope_denied`, `plan_required`, `seat_required`, `cli_outdated`                                                                                                                                              |
 
-Errors print `{ "error": { "code", "message", ... } }` with `--json`. Usage errors have only a
-`message`. `key_busy` means another writer holds the review lock; retry.
+Errors print `{ "error": { "code", "message", ... } }` with `--json`. Parser usage errors have
+only a `message`. Invalid values for `--stage` include the `invalid_input` code. `key_busy` means
+another writer holds the review lock. Retry the command.
 
 For agent operations, `plan_required` and `seat_required` include `allowance` and
 `next: { kind, url }`. Human output ends with the next action. Relay the message and URL, then
@@ -248,6 +275,8 @@ long before retrying. The CLI issues one check per operation. For `proto login -
   (also the flow id of `flow new`), `id` (a comment id, or the flow id of `flow show`), `key`,
   `file` and `attachment`. For example, `{ "id": "login-form-7", "note": "Fixed." }`. Store tools
   accept `"remote": true`.
+- `proto_list` accepts `stage` with the same values as `--stage`. Invalid tool arguments return
+  `invalid_input` before the access check.
 - Results are the same JSON as `--json`. Errors come back as `isError` with the same `error`
   body. The last text item can be an allowance notice prefixed with `[Proto]`. Relay that
   notice once per stage (first use, low, used up). On the CLI, notices go to stderr.

@@ -37,7 +37,7 @@ Proto    http://127.0.0.1:4400/p/solstice/
 Home     http://127.0.0.1:4400/
 ```
 
-The overview lists the **Booking & stays** spec (`booking`), two component prototypes (`stay-checkout` and `trip-inbox`), and one multi-step flow (`booking`).
+The overview opens on its **Specs** tab with the **Booking & stays** spec (`booking`). The spec card counts two component prototypes (`stay-checkout` and `trip-inbox`) and one multi-step flow (`booking`).
 
 ![Proto gallery overview for Solstice showing specs, flow coverage and live prototype thumbnails](assets/overview.webp)
 
@@ -75,8 +75,8 @@ Because `src/lib/api.ts` is listed in `guards.forbidRuntimeImports`, `proto chec
 
 ## 3. Walk the booking flow
 
-Click **Stay booking** under **Journeys** in the overview. The canvas for `flows/booking.flow.ts`
-connects six steps, from `ready` and `member-discount` through `loading`, `card-error` and
+Open the **Journeys** tab of the overview and click **Stay booking**. The canvas for
+`flows/booking.flow.ts` connects six steps, from `ready` and `member-discount` through `loading`, `card-error` and
 `confirmed` to the `upcoming` state of **Trip inbox**. Each step has a live preview.
 
 ![Proto flow canvas showing the Solstice Stay booking journey with live prototype nodes](assets/flow-canvas.webp)
