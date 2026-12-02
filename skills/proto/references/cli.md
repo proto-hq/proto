@@ -145,15 +145,16 @@ Linux with a display, and `server` elsewhere.
 
 Process lifecycle:
 
-| Command                           | What                                                                 |
-| --------------------------------- | -------------------------------------------------------------------- |
-| `proto init [--skills] [--force]` | Scaffold the app and/or install the agent skills (`setup.md`)        |
-| `proto start`                     | Start Proto in the background; `{ url, started, pid, version }`      |
-| `proto stop`                      | Stop Proto; `{ stopped, waiting }`; project terminals stay alive     |
-| `proto status`                    | Inspect without starting anything; `{ daemon, projects }`            |
-| `proto dev [--open]`              | Project gallery on the shared Proto address                          |
-| `proto build [--remote]`          | `dist-proto/`: read-only static gallery, or the remote build         |
-| `proto mcp`                       | Start the Pro local MCP server over stdio without using an operation |
+| Command                             | What                                                                 |
+| ----------------------------------- | -------------------------------------------------------------------- |
+| `proto init [--skills] [--force]`   | Scaffold the app and/or install the agent skills (`setup.md`)        |
+| `proto start`                       | Start Proto in the background; `{ url, started, pid, version }`      |
+| `proto stop`                        | Stop Proto; `{ stopped, waiting }`; project terminals stay alive     |
+| `proto status`                      | Inspect without starting anything; `{ daemon, projects }`            |
+| `proto forget <label> [<label>...]` | Remove stopped checkout entries and free their preview ports         |
+| `proto dev [--open]`                | Project gallery on the shared Proto address                          |
+| `proto build [--remote]`            | `dist-proto/`: read-only static gallery, or the remote build         |
+| `proto mcp`                         | Start the Pro local MCP server over stdio without using an operation |
 
 `proto whoami --json` includes a read-only `agentAccess` field. Its shape is
 `{ via: "seat", workspace: { slug } }` for a seat holder, or
@@ -169,6 +170,18 @@ that project. `start` and `stop` are idempotent, return at once and support `--j
 `proto status --json` returns `daemon: null` when Proto is stopped and project states including
 `waiting` for live terminals. Running rows carry `cliVersion`, `behind`, `renderOrigin` and
 `storyRoots` preview addresses, plus identity, folder, URL, PID and timestamps.
+
+Git rows also carry `checkout` with `project`, `kind`, `name`, `branch` and `head`. The `project`
+key matches across checkouts of the same repository and app path. `kind` is `main` or `worktree`.
+`name` is the worktree folder name or `null`. Detached checkouts have a short commit in `head`
+and `null` in `branch`. Human status shows the branch or short commit.
+
+`proto forget` accepts labels from `proto status`. It works while Proto is stopped and leaves
+checkout folders and review data on disk. A later `proto dev` registers the folder again.
+`--json` returns `{ removed: string[], refused: { label, code }[] }`. Refusals use
+`project_in_use` for a live attachment or project lock and `project_not_found` for an unknown
+label. The exit code is 1 if any label is refused. The CLI can still remove other labels in the
+same command. `forget` is unavailable through MCP or the browser.
 
 ```console
 $ proto dev --json

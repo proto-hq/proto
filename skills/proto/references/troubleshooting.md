@@ -131,17 +131,22 @@ Run `proto status --json` first; it starts nothing. Inspect
 
 - **`port_in_use`**: another program or another user's Proto holds the address. Stop your own
   Proto first if necessary, then set `PROTOHQ_PORT=4500 proto start`. The default is 4400; the
-  last port is remembered. For preview exhaustion, reservations are freed when project folders
-  disappear or have not run for 30 days; for occupied previews, read the reported port list.
+  last port is remembered. Stopped entries release their ports when their folders disappear.
+  Linked worktrees also expire after 7 days without use. Other folders expire after 30 days.
+  Use `proto forget <label>` to free a stopped entry's ports sooner. For occupied previews, read
+  the reported port list.
 - **`daemon_unavailable`**: Proto did not start within 10 seconds (read the log), or its PID does
   not answer (run `proto stop`, then `proto start`, as the error directs).
-- **`daemon_version_mismatch`**: upgrade `@protohq/cli` in this project; the running Proto needs a
-  newer protocol. Ordinary version skew warns on stderr; newer project packages upgrade Proto
-  and running projects reconnect. `status` marks older project versions as `behind`.
+- **`daemon_version_mismatch`**: if the running Proto requires a newer protocol, upgrade
+  `@protohq/cli` in this project. If the running Proto is too old for `proto forget`, run
+  `proto stop`. Then run `proto start` with the newer CLI. Compatible version differences
+  produce warnings on stderr. `status` marks older project versions as `behind`.
 - **`state_unavailable`**: Proto cannot use `~/.config/protohq/daemon`. Read the reason (permissions,
   unreadable data or a held state lock); preserve state and fix that cause before retrying.
 - **`project_busy`**: another capture is serving the project or `proto dev` is still starting
   after 60 seconds. Wait for that command, or keep `proto dev` running to share a ready server.
+- **`project_in_use`**: `proto forget` found a live attachment or project lock. Wait for the
+  command that owns it to finish before you retry that label.
 - **`plan_required` / `seat_required` on agent operations**: stop the paid step and show the
   error message and action URL from `next`. Continue with Free commands such as `proto check`
   or `proto url`.

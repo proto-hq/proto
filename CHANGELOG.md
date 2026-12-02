@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## v0.3.3
+
+### Git worktrees
+
+- Proto groups the Git worktrees of one repository as checkouts of one project. The home page
+  shows one card per project and lists its running checkouts. Stopped checkouts stay behind one
+  disclosure.
+- The project switcher and search show the checkouts of the current project first. The
+  breadcrumb and the unavailable page name the branch of the checkout.
+- Proto removes stopped linked worktrees from the registry after 7 days. Main checkouts and
+  folders outside Git keep 30 days.
+- `proto forget <label...>` removes stopped projects by hand. It refuses a running project and
+  supports `--json`.
+
 ## v0.3.2
 
 ### Screen catalog

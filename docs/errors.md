@@ -8,6 +8,7 @@ Generated from the shipped registry. A dash means the transport does not assign 
 | project_busy                | 1        | —    | <label> is busy with <command> (pid <n>). Try again when it finishes, or run proto dev to share one server. |
 | project_offline             | 1        | 503  | <label> is not running. Start it with: cd <folder> && proto dev                                             |
 | project_not_found           | —        | 404  | No project is registered as <label>.                                                                        |
+| project_in_use              | 1        | —    | <label> has a live attachment or project lock.                                                              |
 | origin_not_allowed          | —        | 403  | Origin not allowed                                                                                          |
 | state_unavailable           | 1        | —    | Proto cannot use ~/.config/protohq/daemon: <reason>.                                                        |
 | daemon_version_mismatch     | 1        | —    | Proto is running a newer version than this project supports. Upgrade @protohq/cli in this project.          |
@@ -109,6 +110,8 @@ Generated from the shipped registry. A dash means the transport does not assign 
 | source_not_read_only        | 1        | —    | The source accepted a write probe. Set PROTOTYPES_READ_ONLY=1 and drain requests first.                     |
 | invalid_source              | 1        | 422  | Source paths must stay inside the app's source roots.                                                       |
 | host_not_allowed            | —        | 403  | Open the gallery at 127.0.0.1 or add the host to dev.allowedHosts.                                          |
+
+For `daemon_version_mismatch` on `proto forget`, run `proto stop` if the running Proto is too old. Then run `proto start` with the newer CLI.
 
 For local agent access, `plan_required` and `seat_required` include `allowance` and `next`. Follow the action and URL in `next`. `plan_required` can carry `allowance_exhausted` or `allowance_unavailable` in `reason`.
 

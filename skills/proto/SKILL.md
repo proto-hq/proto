@@ -96,7 +96,8 @@ For agents: `proto status --json` inspects without starting anything; `proto sta
 `proto stop --json` are idempotent and return at once. Stopping Proto leaves project terminals
 alive and waiting for the next start. After an unexpected stop, project terminals restart Proto
 on the same port. `proto dev --json` writes one stdout JSON line and keeps serving; later
-lifecycle messages and warnings go to stderr. These process commands are CLI-only.
+lifecycle messages and warnings go to stderr. `proto forget <label> [<label>...]` removes stopped
+checkout entries and frees their preview ports. These commands are CLI-only.
 
 `proto url <slug>` returns a gallery link; `proto url <slug> --bare` discovers the separate
 preview address after the project has run once. Neither starts anything. Captures reuse a ready
