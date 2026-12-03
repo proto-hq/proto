@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## v0.3.5
+
+### Keyboard shortcuts
+
+- Press `?` for the current page's shortcuts. The command palette shows the actions you can run.
+- Change keys in **Settings → Shortcuts**. Local galleries share `~/.config/protohq/keymap.json`.
+  Hosted shares and static galleries save changes in the browser. The web app keeps separate keys
+  under **Account → Shortcuts**.
+- Turn off character-key shortcuts from Settings. Preview frames forward keys for eligible
+  navigation and view actions while focus stays in the preview.
+
 ## v0.3.4
 
 ### References

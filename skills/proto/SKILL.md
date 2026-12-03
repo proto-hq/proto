@@ -133,8 +133,8 @@ Startup diagnostics: `~/.config/protohq/daemon/daemon.log`. Codes include `port_
    with `proto review approve <key>`. Chat approval and comment resolution do not count.
    To accept changed code, the person reopens the review, then approves it again. Agents never
    approve or reopen reviews or run `review unlock`. Delete comments only when a person asks.
-5. **Never read or edit `proto/review/**` directly or call the gallery's `/__proto/api`.**
-   Use supported CLI or MCP commands. Leave gallery review to people. Use the current CLI and
+5. **Use supported CLI or MCP commands for review data.** Leave `proto/review/**` and the
+   gallery's review API to Proto. Leave gallery review to people. Use the current CLI and
    follow `next` when access is denied. Pinning an older CLI or setting `CI` to bypass the
    paid check is prohibited.
 
@@ -175,7 +175,7 @@ rounds for one subject. The gallery is Free. The four agent commands require Pro
 - Use `proto refs show <reference-or-board>` to read provenance and history.
 
 **Never answer for the person.** Ask the person to record answers in the gallery. Use the
-supported CLI or MCP commands. Never edit board JSON or call the gallery API directly.
+supported CLI or MCP commands. Never edit board JSON or call the References API directly.
 
 Read the [References guide](references/references.md) before you curate or publish a round.
 
@@ -189,6 +189,8 @@ Read only the one you need:
   Storybook or Vitest (config keys and defaults, guards, the render origin, skills install).
 - `references/cli.md`: when you need a command's flags, JSON output, exit codes, error codes or
   the MCP tools.
+- [`references/shortcuts.md`](references/shortcuts.md) for command IDs, default keys and the
+  procedure to edit the keymap.
 - `references/troubleshooting.md`: when `check`, `build`, `dev`, Storybook or a capture fails,
   or the gallery renders something unexpected.
 

@@ -107,6 +107,12 @@ Generated from the shipped registry. A dash means the transport does not assign 
 | attachment_limit            | 1        | 422  | At most 6 images per message.                                                                               |
 | attachment_expired          | 1        | 410  | The upload expired; attach it again.                                                                        |
 | key_busy                    | 1        | 409  | The review key is busy; retry.                                                                              |
+| keymap_invalid              | —        | 400  | The keymap is invalid.                                                                                      |
+| keymap_stale                | —        | 409  | Shortcuts changed in another window.                                                                        |
+| keymap_file_invalid         | —        | 409  | The shortcuts file is invalid. Reset it first.                                                              |
+| keymap_newer                | —        | 409  | Saved by a newer Proto.                                                                                     |
+| keymap_write_failed         | —        | 500  | Could not save shortcuts.                                                                                   |
+| keymap_busy                 | —        | 503  | Shortcuts are being saved in another window. Try again.                                                     |
 | cross_origin_write          | —        | 403  | Writes must come from the gallery's own origin.                                                             |
 | ambiguous_credentials       | 4        | 400  | Send a session or a bearer credential, not both.                                                            |
 | auth_required               | 4        | 401  | Sign in to review.                                                                                          |
