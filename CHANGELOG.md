@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## v0.3.4
+
+### References
+
+- The local gallery has boards, numbered rounds and a project library for visual references.
+  People can answer Yes, Maybe or No in a single review or narrow a set in compare mode.
+- The gallery is Free. `proto refs push`, `refs answers`, `refs list` and `refs show` require Pro
+  agent access. Local MCP provides tools for the same operations.
+- The first `proto dev` creates `proto/refs/.gitignore` if it is absent, even without any boards.
+  Commit the board JSON files. Image bytes stay in the local image store.
+- The Free command `proto refs import` copies Ref Picker collections and recorded answers into
+  local boards. Use `--dry-run` to check the counts before import.
+
 ## v0.3.3
 
 ### Git worktrees

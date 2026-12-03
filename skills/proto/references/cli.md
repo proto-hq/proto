@@ -22,15 +22,15 @@ proto <command> [positionals] [options] [--json] [--app <dir>] [--verbose]
   of command names. `plans` maps each local command name to `"free"` or `"pro"`. Cloud
   commands appear in `commands` and use their own service rules.
 - `proto version` and `proto --version` print the installed version. Add `--json` for `{ version }`.
-- Paths in output are app-relative, except `proto build`, which returns the absolute
-  `dist-proto` path.
+- Paths in output are usually relative to the app root. `proto build` returns the absolute
+  `dist-proto` path. `proto refs list` and `proto refs show` return absolute paths in `image`.
 - `--remote` works only on the comment and review commands and on `url`. Every other command
   exits 2 with `This command does not support --remote`.
 
 Local authoring, human review in the gallery and static builds are Free. Local `comments *`,
-`screenshot`, `evidence` and every local MCP tool call are Pro operations. Proto Cloud
-checks each operation online before it runs. An Editor seat in a Pro workspace covers
-unlimited operations. Without a seat, the account has a one-time allowance of 100 free
+`screenshot`, `evidence`, the four References agent commands and every local MCP tool call are Pro
+operations. Proto Cloud checks each operation online before it runs. An Editor seat in a Pro
+workspace covers unlimited operations. Without a seat, the account has a one-time allowance of 100 free
 operations that never resets. If Proto Cloud cannot confirm access, the operation stops before
 reading or changing project data or writing captures. Starting `proto mcp` uses no operations.
 
@@ -52,9 +52,9 @@ credentials file is corrupt, its error names the path and `proto login` replaces
 ## Commands
 
 Local CLI commands below are Free except `comments *`, `screenshot`,
-`evidence` and the `mcp` entry, which help labels `(Pro)`. Use `--remote --share <slug>` for
-hosted comments under the share's access rules. All MCP tool calls count as Pro operations,
-including those with Free CLI equivalents.
+`evidence`, the four References agent commands and the `mcp` entry, which help labels `(Pro)`.
+Use `--remote --share <slug>` for hosted comments under the share's access rules.
+All MCP tool calls count as Pro operations, including those with Free CLI equivalents.
 
 Read and check:
 
@@ -94,6 +94,55 @@ They need Playwright Chromium. They reuse a ready project through its lock and v
 even while Proto is stopped, or serve it temporarily without starting Proto in the background.
 Evidence HTML uses source paths without local origins. Another capture or a startup can block
 reuse for up to 60 seconds (`project_busy`); losing the project fails with `project_offline`.
+
+### Reference commands
+
+These commands use the local project. Each command accepts `--app <dir>` and `--json`. Proto
+checks Pro agent access for `push`, `answers`, `list` and `show` before it reads project data.
+Each admitted call uses one agent operation, including a dry run or a failed manifest check.
+
+| Command                                                                                                  | JSON result                                                                                                                             |
+| -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `proto refs push <manifest> [--dry-run]`                                                                 | `{ board, round, created, dryRun, candidates, added, linked, seen, warnings, problems, url }`                                           |
+| `proto refs answers <board>[/<round>]`                                                                   | Round metadata, `totals`, `alive`, `pending`, `candidates` and `families`.                                                              |
+| `proto refs list [--spec <id>] [--answer yes\|maybe\|no\|none] [--origin found\|made] [--filter <text>]` | `{ references, boards, problems }`                                                                                                      |
+| `proto refs show <reference-or-board>`                                                                   | `{ reference, uses }` for a reference. `{ board, title, spec, rounds }` for a board.                                                    |
+| `proto refs import --from <ref-picker-root> --filter <legacy-project> [--dry-run]`                       | `{ dryRun, collections, boards, rounds, candidates, placed, references, newImages, answers, placedAnswers, problems, alreadyImported }` |
+
+- For `push`, pass an app-relative manifest path under `proto/refs/.staging/`. The result counts
+  candidates in `candidates`, new references in `added` and reused references in `linked`. `seen`
+  shows other references from the same source page for a new image. Its entries provide context
+  for the round. A repeat of the latest round returns `created: false`.
+- A dry run returns `dryRun: true` and `created: false`. It writes no board or image and reserves
+  no gallery label. With no reserved label, it returns `url: null`. Any admitted `refs` command
+  can create `proto/refs/.gitignore` if the file is absent.
+- `answers` reads the latest round when you omit `/<round>`. `alive` lists candidate numbers with
+  Yes or Maybe. `pending` lists candidate numbers with no answer. Each candidate has its `n`, `ref`,
+  `answer`, `note` and answer metadata. `families` groups totals by visual family.
+- `list` scopes `uses` and `status` to the selected spec when you pass `--spec`. The status uses
+  the first answer it finds in this order (`yes`, `maybe`, `no`). The status is `none` when the
+  reference has no answers in scope. `--answer` filters that status. `--filter` searches `title`,
+  `credit`, `via`, `family` and `tags` without regard to case.
+- `show` returns the full answer history for each use of a reference. For a board, each entry in
+  `rounds` has the `answers` result shape. `list` and `show` return `image: null` and
+  `imageMissing: true` when the image is absent from the machine.
+- `push` and `list` report unreadable boards in `problems`. A direct read or push to an unreadable
+  board fails with `refs_file_invalid` or `refs_file_unsupported`.
+- `import` is a Free, local CLI command for the operator. Pass the Ref Picker package root to
+  `--from`. Pass the exact project name to `--filter`. Use `--dry-run` to check the counts before
+  import. The command reads the source folder and runs offline.
+  Proto keeps duplicate references, missing images and unmatched answers in `extra.legacy`.
+  A note without a decision stays in `extra.legacy`. The candidate stays pending.
+  Proto skips boards with matching import metadata and reports other board conflicts in `problems`.
+  If `refs_import_source_invalid` occurs, check the Ref Picker folder and its collection files.
+
+If `refs_manifest_invalid` occurs, read `error.issues`. Each issue has a JSON pointer `path` and a
+`message`. Correct the manifest and push again. If `refs_provenance_ignored` appears in `warnings`,
+remove the provenance fields from the `ref` candidate. Proto uses the stored provenance.
+
+See the [References guide](references.md) for the manifest and review steps.
+
+### Review comments
 
 Review comments use the local store by default; add `--remote --share <slug>` for the hosted share. Each
 command returns `{ comment }` unless noted:
@@ -283,7 +332,7 @@ long before retrying. The CLI issues one check per operation. For `proto login -
 `proto mcp` (needs `@modelcontextprotocol/sdk`) serves the app selected at startup over stdio. Use
 `--app` in the server command. Stdout belongs to the protocol.
 
-- Tool names (generated from the catalog): `proto_list`, `proto_stories_list`, `proto_stories_run`, `proto_stories_url`, `proto_check`, `proto_url`, `proto_flow_list`, `proto_flow_show`, `proto_flow_coverage`, `proto_new`, `proto_flow_new`, `proto_comments_list`, `proto_comments_show`, `proto_comments_add`, `proto_comments_reply`, `proto_comments_resolve`, `proto_comments_reopen`, `proto_comments_attach`, `proto_comments_detach`, `proto_comments_edit`, `proto_comments_attachments`, `proto_comments_delete`, `proto_review_status`, `proto_screenshot`, `proto_evidence`.
+- Tool names (generated from the catalog): `proto_list`, `proto_stories_list`, `proto_stories_run`, `proto_stories_url`, `proto_check`, `proto_url`, `proto_flow_list`, `proto_flow_show`, `proto_flow_coverage`, `proto_new`, `proto_flow_new`, `proto_refs_push`, `proto_refs_answers`, `proto_refs_list`, `proto_refs_show`, `proto_comments_list`, `proto_comments_show`, `proto_comments_add`, `proto_comments_reply`, `proto_comments_resolve`, `proto_comments_reopen`, `proto_comments_attach`, `proto_comments_detach`, `proto_comments_edit`, `proto_comments_attachments`, `proto_comments_delete`, `proto_review_status`, `proto_screenshot`, `proto_evidence`.
 - Inputs use the CLI flag names as fields, and positionals keep their catalog names: `slug`
   (also the flow id of `flow new`), `id` (a comment id, or the flow id of `flow show`), `key`,
   `file` and `attachment`. For example, `{ "id": "login-form-7", "note": "Fixed." }`. Store tools
@@ -293,11 +342,18 @@ long before retrying. The CLI issues one check per operation. For `proto login -
 - Results are the same JSON as `--json`. Errors come back as `isError` with the same `error`
   body. The last text item can be an allowance notice prefixed with `[Proto]`. Relay that
   notice once per stage (first use, low, used up). On the CLI, notices go to stderr.
-- Not exposed: `init`, `dev`, `start`, `stop`, `status`, `build`, `mcp`, `migrate`, `review approve`, `review reopen`,
-  `review unlock` and cloud management commands. `proto_comments_attachments` always writes to
+- Not exposed: `init`, `dev`, `start`, `stop`, `status`, `build`, `mcp`, `migrate`,
+  `refs import`, `review approve`, `review reopen`, `review unlock` and cloud management commands.
+  `proto_comments_attachments` always writes to
   `.tmp/proto/<id>/`.
 
 Remote store operations require `--remote --share <slug>` and a cloud session from `proto login`.
 Local MCP uses `remote: true` with `share`. Bearers cannot approve or delete remote reviews.
 Read [hosted operations](hosted.md) before publishing or using remote MCP, and the
 [generated registry](errors.md) for all error codes and exit codes.
+
+The References tools use the local MCP server. For `proto_refs_push`, pass `file` relative to the
+app root and use `"dry-run": true` for a dry run. For `proto_refs_answers`, pass the board or
+`board/round` in `id`. For `proto_refs_show`, pass the reference or board ID in `id`.
+`proto_refs_list` accepts `spec`, `answer`, `origin` and `filter`. The person records answers in
+the gallery.

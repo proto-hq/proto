@@ -17,9 +17,9 @@ project rules (which views exist, where fixtures live, which specs to use) in th
 `AGENTS.md` or `CLAUDE.md`, not in this file.
 
 Local authoring, human review in the gallery and static builds are Free. Local `comments *`,
-`screenshot`, `evidence` and every local MCP tool call are Pro operations. Proto Cloud
-checks each operation online before it runs. An Editor seat in a Pro workspace covers
-unlimited operations. Without a seat, the account has a one-time allowance of 100 free
+`screenshot`, `evidence`, the four References agent commands and every local MCP tool call are Pro
+operations. Proto Cloud checks each operation online before it runs. An Editor seat in a Pro
+workspace covers unlimited operations. Without a seat, the account has a one-time allowance of 100 free
 operations that never resets. If Proto Cloud cannot confirm access, the operation stops before
 reading or changing project data or writing captures. Starting `proto mcp` uses no operations.
 
@@ -165,6 +165,21 @@ Remove the draft in the same commit. Keep the state ids that still describe the 
 See [Drafts](references/authoring.md#drafts) for the steps and the effect on approval.
 
 ## References
+
+Use References to review visual candidates in the local gallery. A board contains numbered
+rounds for one subject. The gallery is Free. The four agent commands require Pro agent access.
+
+- Use `proto refs push <manifest>` to publish a round.
+- Use `proto refs answers <board>[/<round>]` to read the person's answers.
+- Use `proto refs list` to search the project's library.
+- Use `proto refs show <reference-or-board>` to read provenance and history.
+
+**Never answer for the person.** Ask the person to record answers in the gallery. Use the
+supported CLI or MCP commands. Never edit board JSON or call the gallery API directly.
+
+Read the [References guide](references/references.md) before you curate or publish a round.
+
+## Skill files
 
 Read only the one you need:
 

@@ -80,6 +80,17 @@ Generated from the shipped registry. A dash means the transport does not assign 
 | storybook_unsupported       | 3        | —    | Storybook <version> is not supported; proto needs ~10.6.0.                                                  |
 | story_not_found             | 1        | 404  | No story matches <id>.                                                                                      |
 | invalid_input               | 2        | 400  | Invalid request input.                                                                                      |
+| refs_manifest_invalid       | 2        | —    | The manifest has <n> problems. Nothing was written.                                                         |
+| refs_import_source_invalid  | 2        | —    | No Ref Picker collections at <path>.                                                                        |
+| refs_not_found              | 1        | 404  | No board, round or reference matches <id>.                                                                  |
+| refs_file_invalid           | 1        | 500  | <path> cannot be read: <reason>. Repair it with Git.                                                        |
+| refs_file_unsupported       | 1        | 500  | <path> needs a newer Proto. Update @protohq/cli.                                                            |
+| refs_image_missing          | —        | 404  | This image is not on this machine.                                                                          |
+| refs_stale                  | —        | 409  | This round changed. Reload to see the latest answers.                                                       |
+| refs_round_closed           | —        | 409  | This round is already done.                                                                                 |
+| refs_compare_open           | —        | 409  | Finish this comparison with Done first.                                                                     |
+| refs_not_enough_alive       | —        | 409  | Compare kept needs at least 2 kept candidates.                                                              |
+| refs_public_overlap         | 1        | —    | <path> is copied into the build and contains proto/refs. Move it or narrow the mount.                       |
 | review_has_open_comments    | 1        | 409  | Open comments remain; confirm before approving.                                                             |
 | snapshot_stale              | —        | 409  | A new version is live. Reload to review it.                                                                 |
 | internal_error              | 1        | 500  | The review operation failed.                                                                                |
