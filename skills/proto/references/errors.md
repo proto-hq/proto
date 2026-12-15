@@ -77,7 +77,7 @@ Generated from the shipped registry. A dash means the transport does not assign 
 | share_dirty_tree            | 1        | —    | The snapshot contains uncommitted changes.                                                                  |
 | share_target_not_found      | 1        | —    | No prototype or flow with that name.                                                                        |
 | storybook_missing           | 3        | —    | storybook is not installed in <root>; install storybook and @storybook/react-vite.                          |
-| storybook_unsupported       | 3        | —    | Storybook <version> is not supported; proto needs ~10.6.0.                                                  |
+| storybook_unsupported       | 3        | —    | Storybook <version> is not supported. Proto requires Storybook 10.6.x or 11.x.                              |
 | story_not_found             | 1        | 404  | No story matches <id>.                                                                                      |
 | invalid_input               | 2        | 400  | Invalid request input.                                                                                      |
 | refs_manifest_invalid       | 2        | —    | The manifest has <n> problems. Nothing was written.                                                         |

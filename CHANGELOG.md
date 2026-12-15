@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## v0.3.6
+
+### Fixes
+
+- You can now install Proto in projects that use Storybook 11 and run their stories in the
+  gallery and in static builds. Storybook 10.6.x remains supported.
+- Links in a hosted share now keep the workspace and share in their address. Open in a new tab,
+  middle-click and copied link addresses no longer go to a broken `/s/` page.
+- In a hosted share, the skip link and the Drafts jump in the screen index now stay on the page.
+  They no longer go to a broken `/s/` page.
+
 ## v0.3.5
 
 ### Keyboard shortcuts

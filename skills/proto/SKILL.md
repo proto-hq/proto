@@ -203,7 +203,8 @@ Add `stories.roots` to `proto.config.ts`: each root requires `id`, `stories` glo
 and `vite`; optional `dir` defaults to `.`, `title` to id, `themeGlobal` to `theme`, `static`
 and `guards.forbidRuntimeImports` to empty. Paths are relative to `dir`. The root Vite config
 installs React, CSS and aliases without `proto()`; `.storybook/main.ts` is never executed.
-Install `storybook` and `@storybook/react-vite` at `~10.6.0` in each root. Never rewrite CSF.
+In each root, install matching versions of `storybook` and `@storybook/react-vite` from the
+10.6.x or 11.x line. Never rewrite CSF.
 Each story root gets a separate reserved origin that stays with the project, independent of
 root ordering. Discover running addresses with `proto status --json`. Stories use their preview, not `proto.canvas.tsx`.
 `sb.mock` is inert (`story_mock_unsupported`); do not claim module mocking works.

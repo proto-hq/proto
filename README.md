@@ -53,7 +53,9 @@ through the CLI or MCP. Agents never approve; people do.
 
 - **Gallery shell.** Overview, spec pages, screen view with states, viewports, themes and roles,
   flow canvas with live previews, comments inbox, drafts and search. Prebuilt and self-styled, so
-  it never imports your design system.
+  it never imports your design system. On Screens, Compare and Flow, choose **Hide shell** in the
+  canvas toolbar to hide navigation, the header and the inspector. **Show shell** restores them.
+  In a hosted share, the version menu contains the snapshot ID, CLI and agent access, and Report.
 - **Typed prototypes.** `definePrototype` meta (title, spec, surface, route, states, roles) is read
   statically, never executed. `proto check` reports broken literals with stable problem codes.
 - **Flows.** `defineFlow` journeys across prototype states and external pages, with coverage
@@ -544,8 +546,9 @@ stories: {
 `id` matches `^[a-z][a-z0-9-]*$`. `dir` defaults to `.`; globs, preview, Vite config and
 static sources resolve inside it. `title` defaults to the id, `static` and guards to empty,
 and `themeGlobal` to `theme`. The root config installs React/CSS/aliases without `proto()`;
-proto never runs `.storybook/main.ts`. Install `storybook` and `@storybook/react-vite` at
-`~10.6.0` (for example `10.6.3`) in each root. Each root gets a separate origin and cache.
+proto never runs `.storybook/main.ts`. In each root, install matching versions of
+`storybook` and `@storybook/react-vite` from the 10.6.x or 11.x line.
+Each root gets a separate origin and cache.
 A story origin serves story documents, `publicDir` files and `static` mounts only: `/` and other
 paths do not fall back to the app's `index.html`.
 Stories keep CSF, preview decorators/loaders and `play`. `sb.mock` is inert and warns.
