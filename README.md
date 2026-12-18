@@ -307,7 +307,14 @@ and warns about states that no flow covers.
    ✓ login-form-7 resolved
    ```
 
-3. The reviewer approves the prototype in the shell or with `proto review approve`. Approval
+3. For verified changes, collect each comment ID, the latest reviewer request ID and your new
+   reply ID. Send `proto comments round create --delivery "$delivery" --json` with a fresh UUID
+   and ordered items. Give the reviewer the returned URL first. See
+   [Review changes](https://protohq.design/docs/cli/#review-changes) for a complete example,
+   hosted version binding and retry guidance. Questions stay open. Reviewers can check items
+   privately or request changes on the same thread.
+
+4. The reviewer approves the prototype in the shell or with `proto review approve`. Approval
    records the commit and the number of comments still open. A new comment on an approved
    prototype puts it back in review. Locally, approval is trust-based (anyone with the repository
    can approve); on a remote gallery only an authorized human with an Editor seat can approve.
@@ -449,6 +456,7 @@ dependency · `4` remote or auth.
 | `proto url <slug> [--state <id>] [--bare]`                 | Gallery URL, or the bare render URL                              |
 | `proto comments list\|show\|add\|reply\|resolve\|reopen`   | Read and answer threads (`--status`, `--waiting`, …)             |
 | `proto comments attach\|detach\|edit\|attachments\|delete` | Images, edits, downloads; `delete` is reviewer-only              |
+| `proto comments round create\|show\|list`                  | Deliver verified changes and recover a review URL                |
 | `proto review status\|approve\|reopen`                     | Review status; approval is for people                            |
 | `proto review unlock <key> --force`                        | Recover a review lock left by another machine                    |
 | `proto screenshot <slug> [--state] [--theme] [--width]`    | PNG under `docs/design/<slug>/` (Playwright Chromium)            |

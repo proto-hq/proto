@@ -141,64 +141,73 @@ The command palette shows actions available on the current page. Use the sheet t
 bindings apply. A preview can run eligible navigation and view commands from its frame.
 Run actions such as approval, copying a link and reloading the frame from the gallery shell.
 
-| Command ID             | Default      | Action                                        |
-| ---------------------- | ------------ | --------------------------------------------- |
-| palette.open           | `Mod+K`      | Open the command palette                      |
-| palette.openQuick      | `/`          | Open the command palette                      |
-| help.shortcuts         | `?`          | Show keyboard shortcuts                       |
-| theme.toggle           | `T`          | Toggle theme                                  |
-| settings.shortcuts     | `null`       | Edit shortcuts                                |
-| characterKeys.toggle   | `null`       | Toggle character-key shortcuts                |
-| go.overview            | `["G", "O"]` | Go to Overview                                |
-| go.flows               | `["G", "F"]` | Go to Flows                                   |
-| go.screens             | `["G", "S"]` | Go to Screens                                 |
-| go.components          | `["G", "C"]` | Go to Components                              |
-| go.drafts              | `["G", "D"]` | Go to Drafts                                  |
-| go.refs                | `["G", "R"]` | Go to References                              |
-| go.comments            | `["G", "I"]` | Go to Comments                                |
-| go.settings            | `["G", ","]` | Go to Settings                                |
-| go.health              | `null`       | Open Health in Settings                       |
-| share.copyLink         | `Y`          | Copy link                                     |
-| item.previous          | `J`          | Select the previous state, story or flow step |
-| item.next              | `K`          | Select the next state, story or flow step     |
-| prototype.previous     | `[`          | Previous prototype                            |
-| prototype.next         | `]`          | Next prototype                                |
-| view.flow              | `1`          | Show Flow                                     |
-| view.screens           | `2`          | Show Screens                                  |
-| view.compare           | `3`          | Compare light and dark                        |
-| inspector.toggle       | `I`          | Show or hide the inspector                    |
-| inspector.tab.state    | `null`       | Open the State tab                            |
-| inspector.tab.comments | `null`       | Open the Comments tab                         |
-| inspector.tab.history  | `null`       | Open the History tab                          |
-| inspector.tab.source   | `null`       | Open the Source tab                           |
-| viewport.cycle         | `W`          | Next viewport width                           |
-| viewport.fit           | `null`       | Fit the viewport                              |
-| viewport.desktop       | `null`       | Set the viewport to 1440 px                   |
-| viewport.tablet        | `null`       | Set the viewport to 834 px                    |
-| viewport.mobile        | `null`       | Set the viewport to 390 px                    |
-| role.next              | `null`       | Next role                                     |
-| frame.reload           | `Shift+R`    | Reload the frame or replay the story          |
-| frame.openPreview      | `null`       | Open preview in new tab                       |
-| source.copyPath        | `null`       | Copy source path                              |
-| comment.toggle         | `C`          | Comment mode                                  |
-| canvas.fit             | `F`          | Fit view                                      |
-| canvas.zoomIn          | `=`          | Zoom in                                       |
-| canvas.zoomOut         | `-`          | Zoom out                                      |
-| canvas.panTool         | `H`          | Pan tool                                      |
-| canvas.selectTool      | `V`          | Select tool                                   |
-| step.open              | `O`          | Open the selected step’s screen or URL        |
-| thread.next            | `N`          | Next comment                                  |
-| thread.previous        | `P`          | Previous comment                              |
-| thread.reply           | `R`          | Reply to comment                              |
-| thread.toggleResolved  | `E`          | Resolve or reopen comment                     |
-| thread.delete          | `null`       | Delete comment                                |
-| threads.toggleScope    | `null`       | Switch comment scope                          |
-| threads.showResolved   | `null`       | Show open or resolved                         |
-| review.approve         | `null`       | Open the approval confirmation                |
-| review.reopen          | `null`       | Reopen approval                               |
-| inbox.next             | `J`          | Next inbox row                                |
-| inbox.previous         | `K`          | Previous inbox row                            |
-| inbox.open             | `Enter`      | Open the selected comment in context          |
+While reviewing a round or one screen, use `J` and `K` for the previous and next request.
+`C` toggles **Markers** without closing the discussion. Live review starts with markers
+visible. Comparison starts with them hidden and keeps its own setting for both images.
+With matching captures, press `B` to open comparison on After. Hold `B` for Before and
+release it to restore After. Choose **Live preview** to interact with the result again.
+Outside review, `C` starts a comment. Remap `round.markers` and `comment.toggle` separately.
+
+| Command ID             | Default      | Action                                                        |
+| ---------------------- | ------------ | ------------------------------------------------------------- |
+| palette.open           | `Mod+K`      | Open the command palette                                      |
+| palette.openQuick      | `/`          | Open the command palette                                      |
+| help.shortcuts         | `?`          | Show keyboard shortcuts                                       |
+| theme.toggle           | `T`          | Toggle theme                                                  |
+| settings.shortcuts     | `null`       | Edit shortcuts                                                |
+| characterKeys.toggle   | `null`       | Toggle character-key shortcuts                                |
+| go.overview            | `["G", "O"]` | Go to Overview                                                |
+| go.flows               | `["G", "F"]` | Go to Flows                                                   |
+| go.screens             | `["G", "S"]` | Go to Screens                                                 |
+| go.components          | `["G", "C"]` | Go to Components                                              |
+| go.drafts              | `["G", "D"]` | Go to Drafts                                                  |
+| go.refs                | `["G", "R"]` | Go to References                                              |
+| go.comments            | `["G", "I"]` | Go to Comments                                                |
+| go.settings            | `["G", ","]` | Go to Settings                                                |
+| go.health              | `null`       | Open Health in Settings                                       |
+| share.copyLink         | `Y`          | Copy link                                                     |
+| round.before           | `B`          | Open comparison or hold to see Before                         |
+| round.markers          | `C`          | Toggle review pins and outlines                               |
+| item.previous          | `J`          | Select the previous state, story, flow step or review request |
+| item.next              | `K`          | Select the next state, story, flow step or review request     |
+| prototype.previous     | `[`          | Previous prototype                                            |
+| prototype.next         | `]`          | Next prototype                                                |
+| view.flow              | `1`          | Show Flow                                                     |
+| view.screens           | `2`          | Show Screens                                                  |
+| view.compare           | `3`          | Compare light and dark                                        |
+| inspector.toggle       | `I`          | Show or hide the inspector                                    |
+| inspector.tab.state    | `null`       | Open the State tab                                            |
+| inspector.tab.comments | `null`       | Open the Comments tab                                         |
+| inspector.tab.history  | `null`       | Open the History tab                                          |
+| inspector.tab.source   | `null`       | Open the Source tab                                           |
+| viewport.cycle         | `W`          | Next viewport width                                           |
+| viewport.fit           | `null`       | Fit the viewport                                              |
+| viewport.desktop       | `null`       | Set the viewport to 1440 px                                   |
+| viewport.tablet        | `null`       | Set the viewport to 834 px                                    |
+| viewport.mobile        | `null`       | Set the viewport to 390 px                                    |
+| role.next              | `null`       | Next role                                                     |
+| frame.reload           | `Shift+R`    | Reload the frame or replay the story                          |
+| frame.openPreview      | `null`       | Open preview in new tab                                       |
+| source.copyPath        | `null`       | Copy source path                                              |
+| comment.toggle         | `C`          | Comment mode                                                  |
+| canvas.fit             | `F`          | Fit view                                                      |
+| canvas.zoomIn          | `=`          | Zoom in                                                       |
+| canvas.zoomOut         | `-`          | Zoom out                                                      |
+| canvas.panTool         | `H`          | Pan tool                                                      |
+| canvas.selectTool      | `V`          | Select tool                                                   |
+| step.open              | `O`          | Open the selected step’s screen or URL                        |
+| thread.next            | `N`          | Next comment                                                  |
+| thread.previous        | `P`          | Previous comment                                              |
+| thread.reply           | `R`          | Reply to comment                                              |
+| thread.toggleResolved  | `E`          | Resolve or reopen comment                                     |
+| thread.delete          | `null`       | Delete comment                                                |
+| threads.toggleScope    | `null`       | Switch comment scope                                          |
+| threads.showResolved   | `null`       | Show open or resolved                                         |
+| review.approve         | `null`       | Open the approval confirmation                                |
+| review.reopen          | `null`       | Reopen approval                                               |
+| inbox.next             | `J`          | Next inbox row                                                |
+| inbox.previous         | `K`          | Previous inbox row                                            |
+| inbox.open             | `Enter`      | Open the selected comment in context                          |
 
 ## Web app command defaults
 

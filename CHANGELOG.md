@@ -2,6 +2,35 @@
 
 ## Unreleased
 
+## v0.3.7
+
+### Prototype audits
+
+- `proto audit run` checks each prototype state in Chromium at several widths. It reports clipped
+  or overlapped text, split identifiers, broken assets and console errors.
+- The local **Audit** tab shows the findings. A person accepts or rejects exceptions and can accept
+  eligible findings as a baseline. Commit `proto/audit/records/` and `proto/audit/exceptions.json`.
+- `proto audit show` reads the last record offline for Free. `proto check` warns when a record is
+  stale. Use `--strict` to fail CI on open findings.
+- Set `audit.owners` in `proto.config.ts` to see Kit, Shared and Local regions in the **Origin** view.
+
+### Project rules
+
+- Turn repeated review corrections into project rules in `proto/rules/`. Rule kinds are `container`,
+  `text-fits` and `guidance`.
+- Agents propose rules with `proto rules propose` or local MCP. Only a person approves, rejects or
+  retires a rule on the gallery **Rules** page.
+- Create a rule from a confirmed agent suggestion. Measured rules require a dry run before you save.
+
+### Agent reviews
+
+- A full audit writes a review packet with screenshots and element maps. An agent judges each
+  `guidance` rule and submits a report with `proto audit review submit` or local MCP.
+- Connect Claude Code, Codex, OpenCode, Antigravity or a custom ACP provider with `proto agent`.
+  Start a review from the Audit tab or with `proto audit review run`.
+- `proto share` reports broken assets and console errors in its `audit` summary. These findings do
+  not block publication.
+
 ## v0.3.6
 
 ### Fixes

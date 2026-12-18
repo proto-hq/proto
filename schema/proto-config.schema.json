@@ -2,6 +2,60 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
+        "audit": {
+            "default": {},
+            "type": "object",
+            "properties": {
+                "review": {
+                    "default": true,
+                    "type": "boolean"
+                },
+                "widths": {
+                    "default": [390, 834, 1440],
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                        "type": "integer",
+                        "minimum": 320,
+                        "maximum": 3840
+                    }
+                },
+                "theme": {
+                    "default": "light",
+                    "type": "string",
+                    "enum": ["light", "dark", "both"]
+                },
+                "ignoreConsole": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "owners": {
+                    "type": "object",
+                    "properties": {
+                        "kit": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "shared": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "additionalProperties": false
+        },
         "stories": {
             "type": "object",
             "properties": {

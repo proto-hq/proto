@@ -13,6 +13,8 @@ Authoring and human review in the gallery are Free. Local MCP tool calls and the
 
 ## Guides
 
+- [Prototype audits](cli.md#audit-a-prototype) — measure rendered states, review screenshots and connect a local agent.
+- [Project rules](cli.md#project-rules) — inspect [Origin](cli.md#inspect-the-origin-view) and turn repeated corrections into project rules.
 - [Workspace collaboration](workspace.md) — hosted shares, the workspace inbox, team roles, and Editor seats.
 - [Hosted operations](hosted-share.md) — `proto login`, `proto share`, version notes, thumbnails, and remote store commands.
 - [MCP](mcp.md) — connect local stdio MCP (`proto mcp`) or hosted OAuth Streamable HTTP MCP to your coding agent.

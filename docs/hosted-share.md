@@ -35,6 +35,18 @@ The version note is optional and can be 1–280 characters. Proto tries to captu
 Free includes local authoring, human review and static builds. [Local agent operations](cli.md)
 require their own online checks. Interactive `proto dev`, `proto start`, `proto init` and `proto mcp` require a free account. Use Google, GitHub or an email link in the browser during `proto login`. Run `proto logout` to remove your CLI session; it succeeds if you are already signed out.
 
+## Inspect the publish audit
+
+Use `proto share stay-checkout --json` to publish a snapshot and read its `audit` summary.
+Proto checks only the thumbnail targets that render from the built snapshot.
+
+- `renders` counts the rendered targets.
+- `assetFailed` counts `asset-failed` findings. `consoleError` counts `console-error` findings.
+- Each entry in `findings` identifies the prototype, state, check, kind and subject.
+
+Findings do not block publication. If no thumbnails render, `audit` is `null`.
+This can happen with `--no-captures` or without Chromium. Use a [local audit](cli.md#audit-a-prototype) to check layout and project rules.
+
 ## Reference
 
 ### Publish options and errors

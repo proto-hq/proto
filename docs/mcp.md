@@ -103,6 +103,36 @@ stage (first use, low, used up). On `plan_required` or `seat_required`, stop the
 show the returned message and action URL from `next`. Free CLI commands and human review in
 the gallery remain available.
 
+### Local audit tools
+
+Use the local stdio server for prototype audits. Every tool call uses one agent operation, including `proto_audit_show`.
+
+1. Call `proto_audit_run` with `slug` to check one prototype in Chromium.
+2. Read the last full record with `proto_audit_show`. Use `proto_audit_except` with `id` and `reason` to propose an exception.
+3. For an agent review, open the packet at `file` in the audit result's `review` object.
+4. Inspect each screenshot, element map, resolved comment and known finding.
+5. Return one `pass`, `fail` or `unsure` verdict for each `guidance` rule you judge. Include its `ruleId`.
+6. For `fail` or `unsure`, include the zero-based `shot` index and an `element` ID from that shot.
+7. Call `proto_audit_review_submit` with `packet` and the [report object](../skills/proto/references/cli.md#audit-review).
+
+Pass the packet ID in both `packet` fields. Send the report as JSON. The CLI alone accepts a report file path.
+Proto validates the packet and report before it checks access. A person decides on exceptions and suggestions in the local Audit tab.
+Only a person can [start a connected review](cli.md#connect-a-local-agent) from the gallery or CLI.
+
+### Local project rules
+
+Use the local stdio server to inspect or propose [project rules](cli.md#project-rules).
+Each tool call uses one agent operation. The CLI command `proto rules list` works offline for Free.
+
+| Tool                  | Input                                       | Result                                                               |
+| --------------------- | ------------------------------------------- | -------------------------------------------------------------------- |
+| `proto_rules_list`    | `{}`                                        | The `rules` array includes each rule's scope, origin and status.     |
+| `proto_rules_propose` | `{"file":"kpi-row.json","from":"orders-2"}` | The `rule` object has the status `proposed` and includes the impact. |
+
+Pass the proposal file path in `file`. Proto resolves relative paths from the app root.
+The optional `from` field identifies an existing local review comment.
+Only a person can approve, reject or retire a rule on the gallery **Rules** page.
+
 ## Hosted connection and consent
 
 Configure an OAuth-capable Streamable HTTP client with `https://mcp.protohq.design/mcp`.
@@ -124,22 +154,31 @@ Browser sessions and CLI tokens cannot call MCP; MCP OAuth tokens cannot call th
 
 ## Tools and results
 
-All nine tools use the [generated input schemas](remote-inputs.md). `share` is a share slug,
-`id` is a comment ID, and cursors are opaque. Optional fields may be omitted.
+All twelve tools use the [generated input schemas](remote-inputs.md). `share` is a share slug,
+`id` is a comment ID or round UUID, and cursors are opaque. Optional fields may be omitted.
 Successful results are JSON encoded in MCP text content; tool failures return `isError: true`
 with the shared error envelope. Invalid or revoked OAuth credentials fail HTTP authorization.
 
-| Tool                         | Input summary                                          | Result                                                                                                                                                                                                  |
-| ---------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `proto_shares_list`          | `cursor?`                                              | `{shares, nextCursor}`; entries include share, target, review status/version/approval, lifecycle, invitee count, URL and last publication time. Pages contain up to 50 entries.                         |
-| `proto_share_show`           | `share`                                                | `{share, target, lifecycle, url, review, invitations, versions}`; invitations contain email/role and versions contain number, snapshot, publication time/author and pruned state.                       |
-| `proto_inbox`                | `status?`, `share?`, `involving?`, `cursor?`, `limit?` | `{threads, nextCursor}`; threads include id, share, key, status, excerpt, author, message count, update time and shell URL. Defaults: open status and limit 50. Limit is 1–100; involving accepts `me`. |
-| `proto_comments_show`        | `share`, `id`                                          | Full comment thread with messages and attachment metadata.                                                                                                                                              |
-| `proto_comments_reply`       | `share`, `id`, `body`                                  | `{id, messageId}`; trimmed body must contain 1–10,000 characters.                                                                                                                                       |
-| `proto_comments_resolve`     | `share`, `id`                                          | `{id, status: "resolved"}`.                                                                                                                                                                             |
-| `proto_comments_reopen`      | `share`, `id`                                          | `{id, status: "open"}`.                                                                                                                                                                                 |
-| `proto_comments_attachments` | `share`, `id`                                          | `{attachments}` with attachment metadata and download URLs. Links expire after 15 minutes and recheck grant, membership and share access.                                                               |
-| `proto_review_status`        | `share`                                                | `{status, version, approvedBy, approvedVersion, approvedAt}`; approval fields may be null.                                                                                                              |
+| Tool                          | Input summary                                          | Result                                                                                                                                                                                                  |
+| ----------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `proto_shares_list`           | `cursor?`                                              | `{shares, nextCursor}`; entries include share, target, review status/version/approval, lifecycle, invitee count, URL and last publication time. Pages contain up to 50 entries.                         |
+| `proto_share_show`            | `share`                                                | `{share, target, lifecycle, url, review, invitations, versions}`; invitations contain email/role and versions contain number, snapshot, publication time/author and pruned state.                       |
+| `proto_inbox`                 | `status?`, `share?`, `involving?`, `cursor?`, `limit?` | `{threads, nextCursor}`; threads include id, share, key, status, excerpt, author, message count, update time and shell URL. Defaults: open status and limit 50. Limit is 1–100; involving accepts `me`. |
+| `proto_comments_show`         | `share`, `id`                                          | Full comment thread with messages and attachment metadata.                                                                                                                                              |
+| `proto_comments_reply`        | `share`, `id`, `body`                                  | `{id, messageId}`; trimmed body must contain 1–10,000 characters.                                                                                                                                       |
+| `proto_comments_resolve`      | `share`, `id`                                          | `{id, status: "resolved"}`.                                                                                                                                                                             |
+| `proto_comments_reopen`       | `share`, `id`                                          | `{id, status: "open"}`.                                                                                                                                                                                 |
+| `proto_comments_attachments`  | `share`, `id`                                          | `{attachments}` with attachment metadata and download URLs. Links expire after 15 minutes and recheck grant, membership and share access.                                                               |
+| `proto_comments_round_create` | `share`, `delivery`                                    | Summary with an immutable delivery ID, version, snapshot, counts and URL.                                                                                                                               |
+| `proto_comments_round_show`   | `share`, `id`                                          | Summary with ordered items and related screens.                                                                                                                                                         |
+| `proto_comments_round_list`   | `share`, `cursor?`, `limit?`                           | `{rounds, nextCursor}`, newest first, 1–100 per page.                                                                                                                                                   |
+| `proto_review_status`         | `share`                                                | `{status, version, approvedBy, approvedVersion, approvedAt}`; approval fields may be null.                                                                                                              |
+
+For [review rounds](cli.md#review-changes), keep the message ID from reply and resolve
+separately. Verify the final thread and use the publication's exact version and snapshot.
+Send a structured delivery object. The local stdio tools have the same three names and accept
+`remote: true` with `share` for hosted review. Only the hosted connector requires `share`
+on every call. Neither connector changes private checks.
 
 Remote MCP cannot publish, invite, revoke shares, delete comments, approve reviews or manage billing.
 
