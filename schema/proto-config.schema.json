@@ -6,6 +6,223 @@
             "default": {},
             "type": "object",
             "properties": {
+                "design": {
+                    "default": {},
+                    "anyOf": [
+                        {
+                            "type": "boolean",
+                            "const": false
+                        },
+                        {
+                            "type": "object",
+                            "properties": {
+                                "path": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "colorTolerance": {
+                                    "default": 0.04,
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    ]
+                },
+                "presets": {
+                    "default": {},
+                    "type": "object",
+                    "properties": {
+                        "layout": {
+                            "default": true,
+                            "type": "boolean"
+                        },
+                        "a11y": {
+                            "default": true,
+                            "type": "boolean"
+                        },
+                        "typography": {
+                            "default": true,
+                            "type": "boolean"
+                        },
+                        "tokens": {
+                            "default": true,
+                            "type": "boolean"
+                        },
+                        "motion": {
+                            "default": true,
+                            "type": "boolean"
+                        },
+                        "runtime": {
+                            "default": true,
+                            "type": "boolean"
+                        },
+                        "antiSlop": {
+                            "default": true,
+                            "type": "boolean"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "checks": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                        "type": "string",
+                        "enum": [
+                            "text-clipped",
+                            "text-overlap",
+                            "token-split",
+                            "text-in-scroller",
+                            "horizontal-overflow",
+                            "viewport-unit-trap",
+                            "layout-shift-on-load",
+                            "viewport-edge-bleed",
+                            "line-length-too-long",
+                            "nested-cards",
+                            "radius-non-concentric",
+                            "flex-missing-min-width",
+                            "empty-first-fold",
+                            "heading-rhythm-inverted",
+                            "contrast-text",
+                            "contrast-non-text",
+                            "focus-ring-missing",
+                            "tap-target-size",
+                            "missing-accessible-name",
+                            "clickable-non-semantic",
+                            "heading-hierarchy",
+                            "positive-tabindex",
+                            "mobile-input-zoom",
+                            "error-not-linked",
+                            "reduced-motion-ignored",
+                            "font-family-drift",
+                            "font-weight-drift",
+                            "font-size-floor",
+                            "tight-line-height",
+                            "missing-tabular-nums",
+                            "typography-hygiene",
+                            "placeholder-copy-leak",
+                            "generic-action-label",
+                            "design-md-voice-ban",
+                            "repeated-metric-copy",
+                            "color-palette-drift",
+                            "pure-black-white-ban",
+                            "theme-blind-color",
+                            "theme-switch-noop",
+                            "radius-token-drift",
+                            "spacing-grid-drift",
+                            "shadow-token-drift",
+                            "icon-inconsistency",
+                            "transition-all",
+                            "layout-property-animation",
+                            "motion-duration-exceeded",
+                            "motion-bounce-or-zero-scale",
+                            "decorative-infinite-motion",
+                            "hover-layout-shift",
+                            "asset-failed",
+                            "console-error",
+                            "gradient-text",
+                            "radial-glow-backdrop",
+                            "hard-offset-shadow",
+                            "emoji-as-ui-icon",
+                            "side-accent-stripe"
+                        ]
+                    },
+                    "additionalProperties": {
+                        "type": "string",
+                        "enum": ["fail", "warn", "info", "off"]
+                    }
+                },
+                "capture": {
+                    "default": {},
+                    "type": "object",
+                    "properties": {
+                        "cdpStates": {
+                            "default": true,
+                            "type": "boolean"
+                        },
+                        "maxInteractiveSample": {
+                            "default": 60,
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 200
+                        },
+                        "fullPage": {
+                            "default": "auto",
+                            "type": "string",
+                            "enum": ["auto", "viewport"]
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "visual": {
+                    "default": {},
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "default": true,
+                            "type": "boolean"
+                        },
+                        "runInCi": {
+                            "default": false,
+                            "type": "boolean"
+                        },
+                        "minConfidence": {
+                            "default": 0.7,
+                            "type": "number",
+                            "minimum": 0.5,
+                            "maximum": 0.99
+                        },
+                        "escalateBelowScore": {
+                            "default": 3,
+                            "type": "number",
+                            "minimum": 1,
+                            "maximum": 5
+                        },
+                        "presets": {
+                            "default": {},
+                            "type": "object",
+                            "properties": {
+                                "hierarchy": {
+                                    "default": true,
+                                    "type": "boolean"
+                                },
+                                "composition": {
+                                    "default": true,
+                                    "type": "boolean"
+                                },
+                                "textDensity": {
+                                    "default": true,
+                                    "type": "boolean"
+                                },
+                                "infoShape": {
+                                    "default": true,
+                                    "type": "boolean"
+                                },
+                                "states": {
+                                    "default": true,
+                                    "type": "boolean"
+                                },
+                                "designFidelity": {
+                                    "default": true,
+                                    "type": "boolean"
+                                },
+                                "themeParity": {
+                                    "default": true,
+                                    "type": "boolean"
+                                },
+                                "referenceContract": {
+                                    "default": true,
+                                    "type": "boolean"
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    },
+                    "additionalProperties": false
+                },
                 "review": {
                     "default": true,
                     "type": "boolean"

@@ -2,6 +2,38 @@
 
 ## Unreleased
 
+## v0.3.8
+
+### Prototype audits
+
+- `proto audit run` now runs 56 local checks for layout, accessibility, typography, design tokens,
+  motion, runtime errors and decorative patterns. It works offline and uses no agent allowance.
+- `proto design sync` compiles the tokens of `DESIGN.md` into `proto/design.lock.json`. Commit this
+  file. The front matter of `DESIGN.md` needs a `version: 1` line.
+- Audits also check the hover, focus and reduced motion states. Use `--no-cdp` to skip these checks
+  for one run.
+- Audits for an Editor, Admin or Owner in a Pro workspace also include a visual evaluation. For this
+  evaluation, Proto sends masked captures and design text to Proto Cloud and its AI model provider.
+  Use `--no-visual`, or set `audit.visual.enabled: false`, to send nothing. CI skips it by default.
+- Mark private content with `data-proto-redact` to mask it in captures. Proto masks password fields
+  automatically and discards a capture when it cannot verify the mask.
+- `proto audit review <slug>` opens or makes a local review packet offline.
+- Create `decision` rules on the **Rules** page. Each rule asks the visual evaluation one question.
+
+### Agent models
+
+- Select a model, an effort and a speed for each connected agent in the gallery or with
+  `proto agent use <id> --model <value> --effort <value> --speed <value>`.
+- `proto agent models [id]` lists the values that the agent offers. Use `--refresh` to read them
+  again.
+- Use the same flags on `proto audit review run` to change only that run. Proto sends no prompt
+  if the agent does not confirm a value.
+
+### Fixes
+
+- **Include current frame** now captures text that uses a loaded web font. Empty overlays, such
+  as avatar borders, no longer block the capture.
+
 ## v0.3.7
 
 ### Prototype audits

@@ -344,9 +344,38 @@ such as `proto check` and `proto build` and the Vite, Storybook and Vitest integ
 login or network access. Interactive `proto dev`, `proto start`, `proto init` and `proto mcp`
 startup need a free account from `proto login`. A truthy `CI` skips this startup check.
 
+The Free CLI commands `proto design sync`, `proto audit run`, `proto audit show` and `proto audit review <slug>` work offline.
+They use no agent allowance. Use `--prototype <slug>` to inspect a packet for a prototype named `run` or `submit`.
+Packet inspection never starts an agent.
+
+`proto audit run` checks reduced motion before it stops animations. It forces CSS `:focus-visible` and `:hover` without JavaScript pointer events.
+Set `audit.capture.maxInteractiveSample` to change the default limit of 60 enabled controls per render.
+A failed probe adds `probe_incomplete` and prevents publication.
+Set `audit.capture.cdpStates: false` to disable probes for the project.
+Use `--no-cdp` for a partial run that preserves the saved record and packet.
+
+Audits select up to 24 cells in complete theme groups.
+Above 1.5 viewport heights, they capture up to three tiles per cell.
+Set `audit.capture.fullPage: "viewport"` to capture only the first viewport.
+Visual audits score each verified tile. Version 2 review packets contain every verified tile with its absolute PNG path.
+
+With an eligible Pro seat, Proto checks the workspace allowance before it sends masked images for visual checks.
+Use `--no-visual` to skip the allowance check, visual cache and uploads.
+A full local audit clears previous visual suggestions. It keeps agent suggestions and reviewer decisions.
+CI skips visual checks by default. Use `--visual` or set `audit.visual.runInCi: true` to request them.
+Set `audit.visual.enabled: false` to disable visual checks for this project, including in CI.
+Visual suggestions never change the `--strict` exit code.
+
+Mark private content with `data-proto-redact`, including hosts with closed shadow roots and fields that can reveal plain text. Also mark each canvas, image or text that a script fills from private content.
+Proto masks password fields and sensitive autocomplete fields automatically.
+It excludes marked content from evidence labels and discards uncertain tiles with `redaction_uncertain`.
+Check page copy for other private text before an audit.
+
 Local `comments *`, `screenshot`, `evidence` and every local MCP tool call are Pro operations.
-Each needs online approval from Proto Cloud before it runs, even in CI. If the service cannot
-confirm access, the operation stops before reading or changing project data or writing a capture.
+The same applies to `proto audit except`, `proto audit review submit`, `proto audit review run` and `proto rules propose`.
+Only a person can start a connected review. It costs one agent operation even if Proto repeats the local audit.
+Each Pro operation needs online approval from Proto Cloud, even in CI. If the service cannot
+confirm access, the operation stops before it changes project data or writes a capture.
 A Pro Editor seat covers unlimited operations. Without a seat, the account can use a one-time
 allowance of 100 free operations that never resets. Starting `proto mcp` uses no operations.
 
@@ -450,6 +479,10 @@ dependency · `4` remote or auth.
 | `proto status`                                             | Inspect Proto and known projects without starting anything       |
 | `proto build`                                              | Read-only `dist-proto/`; `--remote` builds for the review server |
 | `proto list`                                               | Prototypes and flows                                             |
+| `proto design sync [--check]`                              | Write or check `proto/design.lock.json` from `DESIGN.md`         |
+| `proto audit run [<slug>] [--strict] [--no-cdp]`           | Measure prototype states in Chromium                             |
+| `proto audit show <slug>`                                  | Show the last full audit                                         |
+| `proto audit review <slug>`                                | Inspect or generate a local review packet                        |
 | `proto check`                                              | Problems and warnings, network guard, no-write render build      |
 | `proto new <slug> [--draft] [--in <view>] [--spec <id>]`   | Scaffold a prototype or draft                                    |
 | `proto flow new\|show\|list\|coverage`                     | Scaffold and inspect flows                                       |

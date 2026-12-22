@@ -113,7 +113,20 @@ Use the local stdio server for prototype audits. Every tool call uses one agent 
 4. Inspect each screenshot, element map, resolved comment and known finding.
 5. Return one `pass`, `fail` or `unsure` verdict for each `guidance` rule you judge. Include its `ruleId`.
 6. For `fail` or `unsure`, include the zero-based `shot` index and an `element` ID from that shot.
+   Exception: a rule in the packet's `missingEvidence` can have no target. For that rule, submit a version 2 report with `"version": 2`.
+   Return `unsure` with `"shot": null` and `"element": null`. A failure always requires a shot and an element.
 7. Call `proto_audit_review_submit` with `packet` and the [report object](../skills/proto/references/cli.md#audit-review).
+
+Call `proto_design_sync` to write the design lock, or pass `{"check":true}` to check it without writing.
+Call `proto_audit_review` to inspect or generate the local packet. Supply exactly one selector.
+
+| Input                    | Result                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| `{"slug":"orders"}`      | The same packet as `proto audit review orders --json`                           |
+| `{"prototype":"submit"}` | The packet for the prototype `submit`, as with `proto audit review --prototype` |
+
+A missing or mixed selector returns `invalid_input` and uses no operation.
+Proto checks agent access before it reads the packet, also for a cached packet. This tool never starts an agent.
 
 Pass the packet ID in both `packet` fields. Send the report as JSON. The CLI alone accepts a report file path.
 Proto validates the packet and report before it checks access. A person decides on exceptions and suggestions in the local Audit tab.
@@ -124,13 +137,29 @@ Only a person can [start a connected review](cli.md#connect-a-local-agent) from 
 Use the local stdio server to inspect or propose [project rules](cli.md#project-rules).
 Each tool call uses one agent operation. The CLI command `proto rules list` works offline for Free.
 
-| Tool                  | Input                                       | Result                                                               |
-| --------------------- | ------------------------------------------- | -------------------------------------------------------------------- |
-| `proto_rules_list`    | `{}`                                        | The `rules` array includes each rule's scope, origin and status.     |
-| `proto_rules_propose` | `{"file":"kpi-row.json","from":"orders-2"}` | The `rule` object has the status `proposed` and includes the impact. |
+| Tool                  | Input                                       | Result                                                                               |
+| --------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `proto_rules_list`    | `{}`                                        | The `rules` array includes each rule's scope, origin and status.                     |
+| `proto_rules_propose` | `{"file":"kpi-row.json","from":"orders-2"}` | The `rule` object has the status `proposed`. Impact depends on preview availability. |
 
-Pass the proposal file path in `file`. Proto resolves relative paths from the app root.
+For an inline proposal, omit `file`, `from` and origin fields. Use this input for `proto_rules_propose`.
+
+```json
+{
+  "proposal": {
+    "id": "action",
+    "title": "Primary action",
+    "scope": { "prototypes": ["*"] },
+    "kind": "decision",
+    "decision": { "mode": "noul", "instructions": "Do multiple actions compete for attention?" }
+  }
+}
+```
+
+For a file proposal, pass the path in `file`. Proto resolves relative paths from the app root.
 The optional `from` field identifies an existing local review comment.
+Both forms return the same `rule` or error as `proto rules propose --file`.
+A call with `proposal` and `file` or `from` returns `invalid_input`. An inline `origin` or `originPrototype` returns `invalid_rule`.
 Only a person can approve, reject or retire a rule on the gallery **Rules** page.
 
 ## Hosted connection and consent

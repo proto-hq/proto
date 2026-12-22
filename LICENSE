@@ -1,5 +1,5 @@
 Proto End User License Agreement
-Version: 2026-11-26
+Version: 2026-12-22
 
 Copyright (c) 2026 Compozy LLC. All rights reserved.
 
@@ -68,8 +68,10 @@ CLI login token, the selected workspace if set, and the CLI version and standard
 device details described in the Privacy Policy. The request body is an empty
 JSON object. It says only that a local agent operation was requested. It sends
 no command or tool name, arguments, prototype content, or results. Commands that
-use hosted features send the data described in the Privacy Policy. Everything
-else the Software does stays on your machine.
+use hosted features send the data described in the Privacy Policy. In a Pro
+workspace, "proto audit run" is one of them: it sends masked screenshots of your
+prototypes for a visual evaluation, unless you turn that off. Everything else
+the Software does stays on your machine.
 
 Third-party components remain subject to their respective licenses, reproduced
 in the package’s THIRD_PARTY_NOTICES.md. This agreement does not restrict those rights.
