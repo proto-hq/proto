@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+## v0.3.9
+
+### Performance
+
+- All gallery tabs of one browser now share one connection to the local server. Tabs no longer
+  change to polling when you open many of them.
+- A hidden tab waits to refresh its data until you show it. It releases its previews after
+  60 seconds and loads them again when you return.
+- `proto dev` uses less CPU to read prototype stages and approvals. In one project with 451
+  prototypes, the CPU time of the first read decreased from 44 to 5.5 seconds.
+- After a file change, `proto dev` parses only the changed files.
+- When the Vite cache is empty, a separate process prepares the preview dependencies. The gallery
+  opens before that work ends.
+- Previews load dependencies without source maps. DevTools shows the bundled text of a dependency,
+  not its original files.
+
+### Fixes
+
+- The breadcrumbs of an open screen or flow no longer shrink and disappear after the page loads.
+  They also return to full size when the window grows.
+
 ## v0.3.8
 
 ### Prototype audits

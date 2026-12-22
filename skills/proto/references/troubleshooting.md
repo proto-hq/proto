@@ -131,6 +131,12 @@ tab show the reason. Proto reports the first applicable reason in this order.
 - **A render error appears in the frame, or a capture fails with `Prototype failed to render.`**:
   open `proto url <slug> --state <id> --bare` and read the browser console. A view that needs a
   provider (router, i18n, toasts) gets it from `Canvas`; a view that needs data gets props.
+- **Each preview iframe sends hundreds of requests**: look for a module that imports many icons
+  by deep path, for example `reicon-react/icons/<Name>`. The optimizer makes one entry for each
+  of these icons. Add that module to `optimizeDeps.include` in the app's Vite config, for example
+  `"@proto/ui/lib/icons"`. Each preview then loads the icons as one pre-bundled file. In one app,
+  384 deep icon imports made about 385 of the 640 requests per preview. With the include, each
+  preview sends about 260 requests.
 - **`host_not_allowed`**: open the gallery at `127.0.0.1`, or add the hostname (without the port)
   to `dev.allowedHosts`.
 - **"Proto shell is not built"**: only in a source checkout of proto. The published package
