@@ -67,6 +67,7 @@ export default function App({ state }: PrototypeProps) {
 ```
 
 Use one `ExpoApp` per prototype. Let it load routes and stores after it applies fixtures.
+If you do not need fixtures, you can use `export { ExpoApp as default } from "@protohq/cli/expo";`.
 A canvas or prototype that reads storage during import sees empty storage.
 Each state starts a new document. For an app with one route, change storage values between states.
 
@@ -142,7 +143,8 @@ App edits can invalidate approval and audit results for the whole app prototype.
   The preview has no simulator, Android mode, landscape mode or native screenshots.
 - Compact is 375 × 667. Standard is 402 × 874. Large is 440 × 956.
   Captures default to Standard. Audits use all three widths by default. App audit JSON lists the actual route in `cells`.
-- Use `proto screenshot` for Skia. HTML evidence can contain an empty canvas. Capture JSON includes `device` for Expo.
+- **Include current frame** and `proto evidence` preserve Skia drawings. Capture JSON includes `device` for Expo.
+- **Include current frame** keeps local images and their tint colors. It rejects background images from other origins.
 - Native menus, haptics, camera, Face ID, purchases and push messages do not run.
   External links stay closed. The preview omits transitions and the back swipe.
 - Proto shows its error card for screen errors. It ignores the app's `ErrorBoundary` exports.

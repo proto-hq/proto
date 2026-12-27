@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## v0.3.11
+
+- Expo comments and HTML evidence now include Skia drawings from the preview.
+- Frame captures now include local React Native images and their tint colors.
+- Proto recognizes an Expo app when a prototype re-exports `ExpoApp` as its default component.
+
 ## v0.3.10
 
 ### React Native with Expo
