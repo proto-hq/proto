@@ -5,6 +5,8 @@ canvas and frame · flows. The check-and-render loop is in `SKILL.md`.
 
 ## Component prototypes
 
+For React Native, read [Expo](expo.md). Keep each prototype outside `src/app`.
+
 A component prototype lives beside the view it composes. Its slug is the file name without
 `.proto.tsx` (`src/billing/invoice-list.proto.tsx` is `invoice-list`). Discovery uses the
 `prototypes` glob (default `src/**/*.proto.tsx`), and files under the drafts directory count as
@@ -69,17 +71,18 @@ without type checking. A missing default export only fails when the state render
 only: no identifiers, numbers, spreads, template literals, function calls or duplicate keys. An
 invalid literal makes the prototype disappear from the gallery and shows up as `invalid_meta`.
 
-| Field        | Required | Meaning                                                                  |
-| ------------ | -------- | ------------------------------------------------------------------------ |
-| `title`      | yes      | Non-empty name in the gallery                                            |
-| `states`     | yes      | Non-empty `{ id, label }[]`; ids unique. The first state is the default  |
-| `spec`       | no       | A key of `specs` in `proto.config.ts` (`unknown_spec` otherwise)         |
-| `roles`      | no       | Non-empty subset of the configured `roles` (`unknown_role` otherwise)    |
-| `route`      | no       | The production route; passed to `Frame` (defaults to `"/"`)              |
-| `surface`    | no       | A short surface label, such as a spec's screen id                        |
-| `blocks`     | no       | String labels for building blocks                                        |
-| `standalone` | no       | `true` renders a component prototype without `Frame` (full-page screens) |
+| Field        | Required | Meaning                                                                      |
+| ------------ | -------- | ---------------------------------------------------------------------------- |
+| `title`      | yes      | Non-empty name in the gallery                                                |
+| `states`     | yes      | Use unique IDs in `{ id, label, route? }[]`. The first state is the default. |
+| `spec`       | no       | A key of `specs` in `proto.config.ts` (`unknown_spec` otherwise)             |
+| `roles`      | no       | Non-empty subset of the configured `roles` (`unknown_role` otherwise)        |
+| `route`      | no       | The production route; passed to `Frame` (defaults to `"/"`)                  |
+| `surface`    | no       | A short surface label, such as a spec's screen id                            |
+| `blocks`     | no       | String labels for building blocks                                            |
+| `standalone` | no       | `true` renders a component prototype without `Frame` (full-page screens)     |
 
+An Expo app opens the route of each state. Web projects use state routes only for coverage.
 With `roles` declared, the render host only renders those roles. Without it, the prototype renders
 any configured role.
 

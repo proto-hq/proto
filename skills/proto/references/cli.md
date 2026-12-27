@@ -55,6 +55,10 @@ credentials file is corrupt, its error names the path and `proto login` replaces
 
 ## Commands
 
+For [Expo](expo.md), `proto init --json` lists new `dependencies` and the `install` command.
+App prototypes accept `--route <path>` on `proto url`, `proto screenshot`, `proto evidence` and `proto comments add`.
+The corresponding local MCP tools accept `route`. Hosted MCP tools return `context.route` in comments but do not accept this input.
+
 Local CLI commands below are Free except `comments *`, `screenshot`,
 `evidence`, the four References agent commands and the `mcp` entry, which help labels `(Pro)`.
 Use `--remote --share <slug>` for hosted comments under the share's access rules.
@@ -92,7 +96,8 @@ Write files:
 | `proto screenshot <slug> [--state --theme --width --height --scroll-x --scroll-y --role]` | `{ path, width, height }` (PNG, custom frames also return scrollX and scrollY) |
 | `proto evidence <slug> [--state --theme --width --role]`                                  | `{ path }` (static HTML without scripts)                                       |
 
-Captures default to the first state, `light` and a width of 1440, use a 900px tall viewport and
+Expo captures default to 402 × 874. Web captures default to 1440 × 900.
+Both use the first state and `light` by default. They
 write `<evidence.dir>/<slug>/<state>--<theme>--<width>.png` or `<evidence.dir>/<slug>/index.html`.
 They need Playwright Chromium. They reuse a ready project through its lock and verified instance,
 even while Proto is stopped, or serve it temporarily without starting Proto in the background.
@@ -198,16 +203,16 @@ Linux with a display, and `server` elsewhere.
 
 Process lifecycle:
 
-| Command                             | What                                                                 |
-| ----------------------------------- | -------------------------------------------------------------------- |
-| `proto init [--skills] [--force]`   | Scaffold the app and/or install the agent skills (`setup.md`)        |
-| `proto start`                       | Start Proto in the background; `{ url, started, pid, version }`      |
-| `proto stop`                        | Stop Proto; `{ stopped, waiting }`; project terminals stay alive     |
-| `proto status`                      | Inspect without starting anything; `{ daemon, projects }`            |
-| `proto forget <label> [<label>...]` | Remove stopped checkout entries and free their preview ports         |
-| `proto dev [--open]`                | Project gallery on the shared Proto address                          |
-| `proto build [--remote]`            | `dist-proto/`: read-only static gallery, or the remote build         |
-| `proto mcp`                         | Start the Pro local MCP server over stdio without using an operation |
+| Command                                    | What                                                                          |
+| ------------------------------------------ | ----------------------------------------------------------------------------- |
+| `proto init [--expo] [--skills] [--force]` | Configure the app and optionally install the agent skills ([Setup](setup.md)) |
+| `proto start`                              | Start Proto in the background; `{ url, started, pid, version }`               |
+| `proto stop`                               | Stop Proto; `{ stopped, waiting }`; project terminals stay alive              |
+| `proto status`                             | Inspect without starting anything; `{ daemon, projects }`                     |
+| `proto forget <label> [<label>...]`        | Remove stopped checkout entries and free their preview ports                  |
+| `proto dev [--open]`                       | Project gallery on the shared Proto address                                   |
+| `proto build [--remote]`                   | `dist-proto/`: read-only static gallery, or the remote build                  |
+| `proto mcp`                                | Start the Pro local MCP server over stdio without using an operation          |
 
 `proto whoami --json` includes a read-only `agentAccess` field. Its shape is
 `{ via: "seat", workspace: { slug } }` for a seat holder, or

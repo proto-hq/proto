@@ -14,7 +14,7 @@
 
 ---
 
-`@protohq/cli` is a prototype gallery and review loop for React + Vite apps. You write
+`@protohq/cli` supports React with Vite and React Native with Expo. You write
 `*.proto.tsx` files beside your views, using the components you ship. `proto dev` opens a review
 shell where people pin comments to elements, regions or flow steps. Each comment records the JSX
 source chain of what was clicked, so a coding agent can open the exact line, fix it and answer
@@ -63,8 +63,8 @@ through the CLI or MCP. Agents never approve; people do.
 - **Anchored comments.** Pick an element, drag a region or move a crosshair with the keyboard.
   Pins follow their anchor as the layout changes. Threads support replies, image attachments,
   resolve and reopen. Each prototype or flow has its own review status (in review or approved).
-- **Isolated rendering.** Prototypes render in iframes on a separate origin, compiled by your own
-  Vite config. They talk to the shell only through a typed, validated `postMessage` protocol.
+- **Isolated rendering.** Prototypes render in iframes on a separate origin, with your web app’s
+  Vite config or the Expo engine. They talk to the shell only through a typed, validated `postMessage` protocol.
 - **Evidence.** `proto screenshot` (PNG via Playwright Chromium) and `proto evidence` (static HTML
   without scripts) under `docs/design/<slug>/`.
 - **Static build.** `proto build` writes a read-only gallery to `dist-proto/` that works on any
@@ -76,8 +76,12 @@ through the CLI or MCP. Agents never approve; people do.
 
 ## Quick start
 
-Requires a React 19 + Vite 8 app. Proto uses the app's Vite installation; install React and Vite
-in the consumer before adding Proto.
+For React Native, use [Expo SDK 58 or newer](https://protohq.design/docs/expo).
+Run the install command that `proto init` prints before you start the gallery.
+Use `proto init --expo` when the app also has a Vite config.
+Proto renders the iOS layout in a browser. Use only example data because builds and shares include fixtures.
+
+For web apps, install React 19 and Vite 8 before you add Proto.
 
 **npm**
 
@@ -108,7 +112,7 @@ pnpm exec proto dev --open
 
 Sign in with Google, GitHub or email to use a free Proto account.
 
-`init` writes the config, canvas, welcome draft and Vite plugin integration; `--skills` also
+For web apps, `init` writes the config, canvas, welcome draft and Vite plugin integration. `--skills` also
 installs the [agent skills](#the-review-loop). `proto --help` lists the commands; `proto --version`
 prints the installed package version.
 
@@ -165,7 +169,7 @@ changing an ignore rule. Outside a Git worktree, Proto still skips dependency an
 Get a gallery URL with `proto url login-form --state error`. Get the separate preview address
 with `proto url login-form --state error --bare`; start the project once before requesting its
 first preview address. Preview and story origins are reserved per project, so do not construct
-addresses from a gallery port. The app's own Vite config compiles prototypes and handles HMR.
+addresses from a gallery port. Web projects use the app's Vite config for compilation and HMR.
 Localhost redirects to `127.0.0.1`; `dev.allowedHosts` accepts extra hostnames for that project's
 URLs only. The home and project list stay on the loopback address.
 
@@ -472,7 +476,7 @@ dependency · `4` remote or auth.
 
 | Command                                                    | What it does                                                     |
 | ---------------------------------------------------------- | ---------------------------------------------------------------- |
-| `proto init [--skills]`                                    | Scaffold the app; `--skills` installs or updates agent skills    |
+| `proto init [--expo] [--skills]`                           | Scaffold the app; `--skills` installs or updates agent skills    |
 | `proto dev [--open]`                                       | Project gallery at the shared Proto address                      |
 | `proto start`                                              | Start Proto in the background; idempotent                        |
 | `proto stop`                                               | Stop Proto; project terminals wait and reconnect                 |
@@ -544,6 +548,7 @@ Environment overrides include `PROTOHQ_PORT` (default `4400`, remembered after u
 | `@protohq/cli`        | Authoring: `definePrototype`, `useSearch`, `setParam(s)`, `protoHref` |
 | `@protohq/cli/flow`   | `defineFlow`                                                          |
 | `@protohq/cli/config` | `defineProtoConfig`                                                   |
+| `@protohq/cli/expo`   | `ExpoApp`, `ExpoFixtures`, `prototypeState`                           |
 | `@protohq/cli/vite`   | `proto()`, `protoPresentation()`                                      |
 
 ## Status
@@ -552,7 +557,7 @@ Environment overrides include `PROTOHQ_PORT` (default `4400`, remembered after u
 gallery, review loop, CLI and MCP, guards, evidence, migration and static builds, plus hosted
 publishing, workspace collaboration and remote MCP. The 0.x contract may change between minors.
 
-Out of scope: frameworks other than React + Vite, Storybook's addon panels, visual regression
+Out of scope: frameworks other than React with Vite and React Native with Expo, Storybook's addon panels, visual regression
 diffing, and syncing local and remote review data.
 
 ## Contributing

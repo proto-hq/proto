@@ -2,6 +2,10 @@
 
 Install `@protohq/cli` in a React 19 + Vite 8 app, then run `proto login`, `bun run proto init --skills`, and `bun run proto dev`. Pass `--app <dir>` in a monorepo. The binary is named `proto`.
 
+For [Expo apps](expo.md), run the install command after `proto init`.
+Use `proto init --expo` when the app also has a Vite config.
+The `--route` option selects an app screen for `proto url`, `proto screenshot`, `proto evidence` and `proto comments add`.
+
 ## Invocation and account model
 
 ```sh
@@ -115,7 +119,7 @@ proto audit run orders --width 390 --theme dark
 proto audit run --stale --strict
 ```
 
-The first command checks every state in Chromium. Defaults use the first role, light theme and widths of 390, 834 and 1440 px.
+The first command checks every state in Chromium. Web defaults use the first role, light theme and widths of 390, 834 and 1440 px. Expo widths are 375, 402 and 440.
 Use `audit.widths` and `audit.theme` in `proto.config.ts` to change the defaults.
 `proto audit show <slug>` reads the last complete record offline for Free.
 The third command runs a partial audit. A state, role, width or theme filter preserves the full record.

@@ -123,7 +123,15 @@ Generated from the shipped registry. A dash means the transport does not assign 
 | internal_error               | 1        | 500  | The review operation failed.                                                                                |
 | not_initialized              | 1        | —    | No proto.config.ts in <dir>. Run `proto init` (or pass --app <dir>).                                        |
 | invalid_config               | 1        | —    | proto.config.ts is invalid.                                                                                 |
-| not_a_vite_app               | 1        | —    | No Vite config found; pass --app <dir>.                                                                     |
+| not_a_vite_app               | 1        | —    | No Vite config and no Expo app found; pass --app <dir>.                                                     |
+| expo_sdk_unsupported         | 1        | —    | Expo SDK <found> is not supported. Proto needs SDK 58 or newer.                                             |
+| expo_dependency_missing      | 1        | —    | Missing packages: <names>. Run: <install command>                                                           |
+| expo_engine_incompatible     | 1        | —    | Proto cannot adapt <package>@<version>. Use <package> <tested range>, or update @protohq/cli.               |
+| expo_config_failed           | 1        | —    | Cannot read the Expo config: <message>                                                                      |
+| expo_css_missing             | 1        | —    | expo.css: <path> does not exist.                                                                            |
+| expo_replace_missing         | 1        | —    | expo.replace: <path> for "<module>" does not exist.                                                         |
+| expo_prototype_in_routes     | 1        | —    | Expo Router makes a route from this file. Move it out of src/app.                                           |
+| expo_sdk_untested            | —        | —    | Expo SDK <found> is newer than the last tested version (58).                                                |
 | app_required                 | 2        | —    | Several apps found; pass --app <dir>.                                                                       |
 | port_in_use                  | 1        | —    | Port <port> is used by another program; set PROTOHQ_PORT to move Proto.                                     |
 | slug_taken                   | 1        | —    | A prototype with this slug already exists.                                                                  |

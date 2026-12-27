@@ -5,6 +5,8 @@ and static builds are Free, including for commercial projects. Pro includes loca
 and the local `comments *`, `screenshot`, and `evidence` commands. You can try them with a
 one-time allowance of 100 free operations per account. See [CLI and configuration](cli.md).
 
+For React Native, follow [React Native with Expo](expo.md). The steps below apply to web apps.
+
 ## Prerequisites
 
 - **React 19** and **Vite 8** installed in the target app. Proto compiles prototypes with your app's own Vite config and React installation.

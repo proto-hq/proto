@@ -16,7 +16,7 @@ the render origin · agent skills.
 
 ## Install
 
-Proto needs a React 19 + Vite 8 app and uses the app's own Vite and React installation.
+For React Native, follow [Expo](expo.md). The instructions below use a React 19 web app with Vite 8.
 
 ```sh
 bun add -d @protohq/cli     # or npm i -D / pnpm add -D
@@ -38,8 +38,9 @@ message.
 
 ## `proto init`
 
-`init` needs a `vite.config.ts`, `.js` or `.mts` in the app root, or it fails with
-`not_a_vite_app`. It writes:
+`init` selects Expo when the app declares `expo` and has no Vite config.
+Use `proto init --expo` to select Expo when both exist. With neither, Proto returns `not_a_vite_app`.
+The web setup changes these files.
 
 - `proto.config.ts`, `proto.canvas.tsx`, `src/drafts/welcome/index.proto.tsx`;
 - `docs/design/prototyping.md`, the design record used by open-design tooling. Many projects
@@ -142,6 +143,8 @@ The visual presets under `audit.visual.presets` are `hierarchy`, `composition`, 
 A disabled preset ignores the `audit.checks` overrides of its checks.
 
 ### Route inventory
+
+Expo derives routes from `src/app` unless you supply `routes`. These rules apply to web projects.
 
 List each page route as an absolute path. Join nested paths, such as `/$ws` and `billing`,
 as `/$ws/billing`. Use the same syntax in `routes` and `meta.route`. Proto compares the strings
@@ -260,7 +263,7 @@ treats stories and `.storybook/` as prototype-only modules, and `storybook build
 `protoPresentation({ sourceTags: true })` also stamps `data-proto-src` source attributes; the
 render origin always does.
 
-## The render origin uses the app's Vite config
+## Web previews use the app's Vite config
 
 `proto dev`, `proto check`, `proto build`, `screenshot` and `evidence` compile prototypes with the
 app's own `vite.config.*`, from the app root, in the `proto-render` mode. Proto adds its render

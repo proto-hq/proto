@@ -75,6 +75,10 @@ the CLI result. A trailing `[Proto]` allowance notice may follow.
    use the node's prototype and state. Get preview addresses from `proto url <slug> --bare` after
    the first start, never by constructing a port. The home at `http://127.0.0.1:4400/` and the
    project menu switch projects; comment drafts are isolated per project.
+   For an Expo app, read `context.route` from the comment. If present, pass its exact path and query
+   with `--route` to `proto url`, `proto screenshot` and `proto evidence`. Keep `context.state` for the fixtures.
+   Omit the flag when the comment has no route. Only local MCP tools accept the `route` input.
+   [Expo review](../proto/references/expo.md) explains redirects and missing pins.
 5. **Fix** the owner. When the request needs a state the prototype lacks, add it to the view's
    props and to the prototype's `meta.states`.
 6. **Verify.** `proto check --json` must exit 0, with no `problems` and no `error`. Run the

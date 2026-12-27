@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+## v0.3.10
+
+### React Native with Expo
+
+- Proto now previews Expo apps with SDK 58 or newer. `proto init` detects Expo, and `proto dev` opens
+  the screens of your app in an iPhone layout. See [React Native with Expo](docs/expo.md).
+- Give a state a `route` to open that Expo Router screen. **Screens** groups the states by route and
+  lists the routes that have no prototype yet.
+- `ExpoApp` from `@protohq/cli/expo` applies example storage, locale and `fetch` responses. Proto
+  blocks each data request that has no example response. **Device** lists the requests.
+- Select the Compact, Standard or Large iPhone size. Compare, flows, captures, audits, static builds
+  and hosted shares support the same prototypes.
+- A comment stores the visible route. Open the comment to return to that screen.
+- `proto url`, `proto screenshot`, `proto evidence` and `proto comments add` accept `--route`.
+- The preview shows the iOS layout only. It does not run a simulator or native menus.
+
+### Fixes
+
+- **Open thread** now opens the state that contains the comment. When you select a different state,
+  Proto clears the selected comment.
+
 ## v0.3.9
 
 ### Performance

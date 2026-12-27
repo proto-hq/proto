@@ -1,11 +1,11 @@
 ---
 name: proto
-description: Author, set up and debug @protohq/cli prototypes, drafts, flows, existing Storybook stories and the canvas. Use when editing `*.proto.tsx`, `src/drafts/`, `*.flow.ts`, `proto.canvas.tsx` or `proto.config.ts` and its Vite, Storybook or Vitest guards, when running the `proto` CLI or MCP tools, or when `proto check`, `proto dev` or a capture fails. Not for UI edits that touch no prototype, nor for gallery review comments (proto-apply-comments).
+description: Author and debug @protohq/cli prototypes for React with Vite and React Native with Expo. Use for `*.proto.tsx`, `src/drafts/`, `*.flow.ts`, `proto.canvas.tsx`, `proto.config.ts`, Storybook stories and Vitest guards. Use for Proto CLI and MCP tools or failures in `proto check`, `proto dev` or captures. Exclude UI edits that touch no prototype. Use proto-apply-comments for gallery review comments.
 ---
 
 # proto
 
-`@protohq/cli` is a prototype gallery and review loop for React + Vite apps. A prototype renders
+`@protohq/cli` supports React with Vite and React Native with Expo. A prototype renders
 the app's **real, shipped views** with fixture props, one state at a time. People open the gallery,
 pin comments to rendered elements, and each comment records the JSX source chain of what they
 clicked. Agents fix that source and answer through the CLI or MCP. **People approve; agents never
@@ -45,6 +45,9 @@ Use `proto whoami --json` to inspect `agentAccess` without spending an operation
 
 ## Mental model
 
+- **Expo app prototype.** Read [React Native with Expo](references/expo.md) before setup or edits.
+  Render one `ExpoApp` from `@protohq/cli/expo`. Add a literal `route` to each state that targets a screen.
+  Use fixtures for storage and data requests. Builds and shares include all fixture data.
 - **Component prototype**: `<view>.proto.tsx` beside the view it composes. It imports the view
   and picks props per state. It contains no markup of its own: any lowercase JSX tag (`<div>`)
   is a `markup` problem. Layout belongs in the view.
@@ -66,8 +69,8 @@ Use `proto whoami --json` to inspect `agentAccess` without spending an operation
   template strings or computed values.
 - **Base origins.** Proto serves project galleries at `http://127.0.0.1:4400/p/<label>/`.
   `PROTOHQ_PORT` selects Proto's remembered port (default 4400); `/` lists all projects. Prototypes render on a separate project preview
-  origin, compiled by the app's own `vite.config.ts` in the `proto-render` mode, one state
-  per iframe document. The two talk only through a validated `postMessage` protocol. App CSS
+  origin. Web apps use their own Vite config. Proto supplies the Expo config. Each state runs
+  in its own iframe document. The two talk only through a validated `postMessage` protocol. App CSS
   loads on the render origin only.
 - **Canvas and Frame.** `proto.canvas.tsx` exports `Canvas` (providers around every state; it
   receives `theme` and `role`) and an optional `Frame` (production chrome around component
@@ -255,6 +258,7 @@ Read the [References guide](references/references.md) before you curate or publi
 
 Read only the one you need:
 
+- [React Native with Expo](references/expo.md) covers installation, routes, fixtures, native modules, review and limits.
 - `references/authoring.md`: before writing or editing a prototype, draft, flow or canvas
   (meta fields, states, fixtures, URL state, flow nodes and edges).
 - `references/setup.md`: when installing proto, editing `proto.config.ts`, or wiring Vite,

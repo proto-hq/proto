@@ -2,6 +2,30 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
+        "expo": {
+            "type": "object",
+            "properties": {
+                "css": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?!\\/)[^:\\\\\\0]+$"
+                },
+                "replace": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^(?!\\/)[^:\\\\\\0]+$"
+                    }
+                }
+            },
+            "additionalProperties": false
+        },
         "audit": {
             "default": {},
             "type": "object",
@@ -228,7 +252,6 @@
                     "type": "boolean"
                 },
                 "widths": {
-                    "default": [390, 834, 1440],
                     "minItems": 1,
                     "type": "array",
                     "items": {
